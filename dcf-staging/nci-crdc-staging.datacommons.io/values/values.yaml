@@ -3,7 +3,7 @@ arborist:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/arborist
-    tag: 'fix_update-missing-username'
+    tag: '4.2.2'
 manifestservice:
   enabled: false
 wts:
