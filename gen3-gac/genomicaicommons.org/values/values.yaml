@@ -128,7 +128,7 @@ frontend-framework:
 funnel:
   image:
     repository: quay.io/cdis/funnel
-    tag: v0.13.0-gen3
+    tag: feat_APIServerURL #v0.13.0-gen3
   replicaCount: 2
   postgres:
     dbCreate: true
