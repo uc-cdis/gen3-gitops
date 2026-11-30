@@ -290,6 +290,12 @@ fence:
     ENABLE_VISA_UPDATE_CRON: true
   FENCE_CONFIG_PUBLIC:
     PRIVACY_POLICY_URL: https://biodatacatalyst.nhlbi.nih.gov/privacy/
+    LOGIN_OPTIONS:
+      - name: NIH Login
+        idp: ras
+      - name: Open Access
+        idp: google
+    ENABLE_VISA_UPDATE_CRON: true
     ARBORIST_TIMEOUT: 60
     S3_BUCKETS:
       bdcatprod-data-bucket:
