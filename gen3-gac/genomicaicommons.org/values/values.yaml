@@ -137,6 +137,7 @@ funnel:
     funnelOidcClient: gen3-gac-default-funnel-oidc-client
     pushSecret: false
   Kubernetes:
+    APIServerURL: http://conduit-server.default.svc.cluster.local:8080/k8s/genomic-ai-commons
     JobsNamespace: workflow-pods-default
     Storage:
       type: mountpoint_s3
