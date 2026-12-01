@@ -506,10 +506,6 @@ hatchery:
               "FRAME_ANCESTORS": "https://vpodc.data-commons.org",
               "PATH": "/opt/conda/bin:/home/jovyan/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
             },
-            "squashfs_mount": {
-              "enabled": false,
-              "source_sqsh": "/image/apps-2026-09-08.sqsh"
-            },
             "command": [
               "start-notebook.sh"
             ],
@@ -632,23 +628,6 @@ sheepdog:
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sheepdog
     tag: "2026.11"
-sower:
-  enabled: true
-  externalSecrets:
-    pelicanserviceG3auto: vadcprod-pelicanservice-g3auto
-    createK8sSowerJobsSecret: false
-  image:
-    repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sower
-    tag: "2026.11"
-  sowerConfig: []
-ssjdispatcher:
-  enabled: true
-  externalSecrets:
-    credsFile: vadcprod-ssjdispatcher-creds
-  image:
-    repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/ssjdispatcher
-    tag: "2026.11"
-  indexing: quay.io/cdis/indexs3client:2026.11
 wts:
   replicaCount: 4
   autoscaling:
