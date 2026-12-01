@@ -61,10 +61,9 @@ postgresql:
     repository: "cdis/docker-bitnami-pgvector"
     tag: master
 
-elasticsearch:
+opensearch:
   pdb:
     create: true
     minAvailable: "1"
     maxUnavailable: "0"
-  image: "quay.io/cdis/elasticsearch"
-  imageTag: "7.10.2"
+  imageTag: "2.19.6"
