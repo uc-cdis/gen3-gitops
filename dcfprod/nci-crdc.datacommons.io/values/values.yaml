@@ -118,6 +118,9 @@ datareplicate:
     OUT_FILES: GDC_full_sync_active_manifest_20260910_post_DR46.0_DCF.tsv
     FORCE_CREATE_MANIFEST: true
     VALIDATE_PLATFORM: AWS
+    PREVIOUS_MANIFEST: s3://log-bucket-june2/GDC_active_manifest_only_DR45_consented.tsv
+    MAX_AWS_WORKERS: 100
+    BATCH_SIZE: 20
 fence:
   FENCE_CONFIG:
     ENABLE_VISA_UPDATE_CRON: true
@@ -388,6 +391,12 @@ fence:
         cred: fence_bot
         region: us-east-1
       cds-752-phs005046-ctdna-sarcoma:
+        cred: fence_bot
+        region: us-east-1
+      cds-757-tcia:
+        cred: fence_bot
+        region: us-east-1
+      cds-760-phs004833-pnoc:
         cred: fence_bot
         region: us-east-1
       cgci-htmcp-dlbcl-phs000235-controlled:
@@ -1424,7 +1433,7 @@ revproxy:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/nginx
-    tag: '1.30.6'
+    tag: '1.31.9'
   ingress:
     aws:
       group: dcfprod

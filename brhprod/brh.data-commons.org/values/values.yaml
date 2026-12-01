@@ -11,14 +11,14 @@ arborist:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/arborist
-    tag: '2026.08'
+    tag: '2026.10'
 audit:
   enabled: true
   externalSecrets:
     auditG3auto: brhprod-audit-g3auto
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/audit-service
-    tag: '2026.08'
+    tag: '2026.10'
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::885078588865:role/brhprod--brhprod-helm--audit-sqs-receiver
@@ -32,7 +32,7 @@ dashboard:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/gen3-statics
-    tag: '2026.08'
+    tag: '2026.10'
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::885078588865:role/brhprod--brhprod-helm--dashboard-access
@@ -41,7 +41,7 @@ frontend-framework:
   enabled: true
   image:
     repository: quay.io/cdis/commons-frontend-app
-    tag: "v0.13.2.1"
+    tag: "v0.13.7"
   customConfig:
     enabled: true
     repo: https://github.com/uc-cdis/gen3-gitops.git
@@ -132,7 +132,7 @@ hatchery:
       memory: 4Gi
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/hatchery
-    tag: '2.11.0'
+    tag: '2026.10'
   hatchery:
     json: |-
       {
@@ -160,7 +160,7 @@ hatchery:
         "sidecar": {
           "cpu-limit": "1.0",
           "memory-limit": "256Mi",
-          "image": "quay.io/cdis/ecs-ws-sidecar:0.3.2",
+          "image": "quay.io/cdis/ecs-ws-sidecar:2026.10",
           "env": {
             "NAMESPACE": "brhprod-helm",
             "HOSTNAME": "brh.data-commons.org",
@@ -191,10 +191,10 @@ hatchery:
             "cpu-limit": "2.0",
             "memory-limit": "8Gi",
             "name": "JupyterLab with Software Library",
-            "image": "quay.io/cdis/brh-notebooks:software_library_brh__2c20cae3e0597e3b932aa5017b62155d0eb70cfa",
+            "image": "quay.io/cdis/brh-notebooks:software_library_brh__7de062202fcb9ac2239fb764490835b5755b1b58",
             "squashfs_mount": {
               "enabled": true,
-              "source_sqsh": "/image/apps-2026-09-08.sqsh"
+              "source_sqsh": "/image/apps-2026-11-19.sqsh"
             },
             "env": {
               "FRAME_ANCESTORS": "https://brh.data-commons.org",
@@ -221,43 +221,6 @@ hatchery:
               "export IAM=`whoami`; rm -rf /home/$IAM/pd/dockerHome; rm -rf /home/$IAM/pd/lost+found; ln -s /data /home/$IAM/; rm /home/$IAM/pd/data; true"
             ],
             "user-uid": 1010,
-            "fs-gid": 100,
-            "user-volume-location": "/home/jovyan/pd",
-            "gen3-volume-location": "/home/jovyan/.gen3"
-          },
-          {
-            "target-port": 8888,
-            "cpu-limit": "1.0",
-            "memory-limit": "2Gi",
-            "name": "(Generic) Jupyter Lab Notebook with R Kernel",
-            "image": "quay.io/cdis/brh-notebooks:generic_rkernel__e3f9e921ab4fb4378c97ce4c8201d2c20102d907",
-            "env": {
-              "FRAME_ANCESTORS": "https://brh.data-commons.org"
-            },
-            "args": [
-              "--ServerApp.disable_check_xsrf=True",
-              "--ServerApp.allow_origin='https://brh.data-commons.org'",
-              "--JupyterNotebookApp.base_url=/lw-workspace/proxy/",
-              "--JupyterNotebookApp.default_url=/lab/tree/brh-welcome.html",
-              "--JupyterNotebookApp.password=''",
-              "--JupyterNotebookApp.token=''",
-              "--JupyterNotebookApp.ip='*'",
-              "--JupyterNotebookApp.notebook_dir='/home/jovyan'",
-              "--JupyterNotebookApp.shutdown_no_activity_timeout=5400",
-              "--JupyterNotebookApp.quit_button=False"
-            ],
-            "command": [
-              "start-notebook.sh"
-            ],
-            "path-rewrite": "/lw-workspace/proxy/",
-            "use-tls": "false",
-            "ready-probe": "/lw-workspace/proxy/",
-            "lifecycle-post-start": [
-              "/bin/sh",
-              "-c",
-              "export IAM=`whoami`; rm -rf /home/$IAM/pd/dockerHome; rm -rf /home/$IAM/pd/lost+found; ln -s /data /home/$IAM/pd/; true"
-            ],
-            "user-uid": 1000,
             "fs-gid": 100,
             "user-volume-location": "/home/jovyan/pd",
             "gen3-volume-location": "/home/jovyan/.gen3"
@@ -332,7 +295,9 @@ hatchery:
               "version": 0.1,
               "or": [
                 {
-                  "pay_models": ["Do Not Show"]
+                  "pay_models": [
+                    "Do Not Show"
+                  ]
                 },
                 {
                   "resource_paths": [
@@ -388,7 +353,9 @@ hatchery:
               "version": 0.1,
               "or": [
                 {
-                  "pay_models": ["Do Not Show"]
+                  "pay_models": [
+                    "Do Not Show"
+                  ]
                 },
                 {
                   "resource_paths": [
@@ -425,14 +392,14 @@ indexd:
     serviceCreds: brhprod-indexd-service-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/indexd
-    tag: '2026.08'
+    tag: '2026.10'
 manifestservice:
   enabled: true
   externalSecrets:
     manifestserviceG3auto: brhprod-manifestservice-g3auto
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/manifestservice
-    tag: '2026.08'
+    tag: '2026.10'
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::885078588865:role/brhprod--brhprod-helm--manifest-service-sa
@@ -562,20 +529,20 @@ metadata:
     metadataG3auto: brhprod-metadata-g3auto
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/metadata-service
-    tag: '2026.08'
+    tag: '2026.10'
   useAggMds: true
 peregrine:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/peregrine
-    tag: '2026.08'
+    tag: '2026.10'
 portal:
   enabled: false
 requestor:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/requestor
-    tag: '2026.08'
+    tag: '2026.10'
 revproxy:
   replicaCount: 4
   autoscaling:
@@ -586,7 +553,7 @@ revproxy:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/nginx
-    tag: '1.30.6'
+    tag: '1.31.9'
   ingress:
     aws:
       group: brhprod
@@ -595,7 +562,7 @@ sheepdog:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sheepdog
-    tag: '2026.08'
+    tag: '2026.10'
 wts:
   replicaCount: 3
   enabled: true
@@ -605,7 +572,7 @@ wts:
     wtsOidcClient: brhprod-wts-client-secret
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/workspace-token-service
-    tag: '2026.08'
+    tag: '2026.10'
 
 workspace-proxy:
   enabled: true
