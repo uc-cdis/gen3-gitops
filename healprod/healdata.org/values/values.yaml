@@ -243,7 +243,7 @@ hatchery:
             "pull_policy": "Always",
             "squashfs_mount": {
               "enabled": true,
-              "source_sqsh": "/image/apps-2026-11-19.sqsh"
+              "source_sqsh": "/image/apps-2026-12-02.sqsh"
             },
             "env": {
               "FRAME_ANCESTORS": "https://healdata.org",
