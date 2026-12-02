@@ -138,7 +138,7 @@ funnel:
     pushSecret: false
   Kubernetes:
     APIServerURL: http://conduit-server.default.svc.cluster.local:8080/k8s/genomic-ai-commons
-    JobsNamespace: workflow-pods-default
+    JobsNamespace: default #workflow-pods-default
     Storage:
       type: mountpoint_s3
     Resources:
