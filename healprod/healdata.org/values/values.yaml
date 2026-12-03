@@ -202,6 +202,13 @@ hatchery:
         },
         "license-user-maps-dynamodb-table": "gen3-license-user-maps-prod-heal",
         "license-user-maps-global-secondary-index": "activeUsersIndex",
+        "s3-config": {
+          "bucketName": "software-library-bucket-new",
+          "prefixBase": "heal-prod",
+          "region": "us-east-1",
+          "kmsKeyArn": "arn:aws:kms:us-east-1:707767160287:key/387b8ebf-c8b8-4887-9b2c-639aee77654c"
+        },
+        "oidc-provider-arn": "arn:aws:iam::205252583234:oidc-provider/oidc.eks.us-east-1.amazonaws.com/id/0EA19C0BEE24756EE321F5E5675D9933",
         "sidecar": {
           "cpu-limit": "1.0",
           "memory-limit": "256Mi",
@@ -229,25 +236,28 @@ hatchery:
         "containers": [
           {
             "target-port": 8888,
-            "cpu-limit": "1.0",
-            "memory-limit": "2Gi",
-            "name": "JupyterLab with Python and R Kernels",
-            "image": "quay.io/cdis/heal-notebooks:generic_rkernel__11812321abdc323c0653401b79cc73818c2de3d9",
+            "cpu-limit": "2.0",
+            "memory-limit": "8Gi",
+            "name": "JupyterLab with Python, R and Stata Kernels",
+            "image": "quay.io/cdis/heal-notebooks:software_library_heal__92d94a4630c85634de8de119c9dfa2e592c4da7a",
+            "pull_policy": "Always",
+            "squashfs_mount": {
+              "enabled": true,
+              "source_sqsh": "/image/apps-2026-12-02.sqsh"
+            },
             "env": {
-              "FRAME_ANCESTORS": "https://healdata.org"
+              "FRAME_ANCESTORS": "https://healdata.org",
+              "LMOD_SYSTEM_DEFAULT_MODULES": "py-numpy:py-pandas:py-matplotlib:py-scikit-learn:py-heal-sdk:py-gen3"
             },
             "args": [
-              "--JupyterNotebookApp.base_url=/lw-workspace/proxy/",
-              "--JupyterNotebookApp.default_url=/lab/tree/heal-welcome.ipynb",
-              "--JupyterNotebookApp.password=''",
-              "--JupyterNotebookApp.token=''",
-              "--JupyterNotebookApp.ip='*'",
-              "--JupyterNotebookApp.notebook_dir='/home/jovyan'",
-              "--JupyterNotebookApp.shutdown_no_activity_timeout=5400",
-              "--JupyterNotebookApp.quit_button=False"
+              "--ServerApp.base_url=/lw-workspace/proxy/",
+              "--LabApp.default_url=/lab/tree/heal-welcome-wsl.ipynb",
+              "--ServerApp.password=''",
+              "--ServerApp.root_dir='/home/jovyan'",
+              "--ServerApp.shutdown_no_activity_timeout=3600"
             ],
             "command": [
-              "start-notebook.sh"
+              "/jupyterlab-start.sh"
             ],
             "path-rewrite": "/lw-workspace/proxy/",
             "use-tls": "false",
@@ -256,41 +266,6 @@ hatchery:
               "/bin/sh",
               "-c",
               "export IAM=`whoami`; rm -rf /home/$IAM/pd/dockerHome; rm -rf /home/$IAM/pd/lost+found; ln -s /data /home/$IAM/; rm /home/$IAM/pd/data; wget -O /data/external_data_download.ipynb https://raw.githubusercontent.com/uc-cdis/heal-platform-sdk/refs/heads/master/notebooks/external_data_download.ipynb; wget -O /data/NDA_data_package_download.ipynb https://raw.githubusercontent.com/uc-cdis/heal-platform-sdk/refs/heads/master/notebooks/NDA_data_package_download.ipynb; wget -O /data/NSRR_data_download.ipynb https://raw.githubusercontent.com/uc-cdis/heal-platform-sdk/refs/heads/master/notebooks/NSRR_data_download.ipynb; true"
-            ],
-            "user-uid": 1010,
-            "fs-gid": 100,
-            "user-volume-location": "/home/jovyan/pd",
-            "gen3-volume-location": "/home/jovyan/.gen3"
-          },
-          {
-            "target-port": 8888,
-            "cpu-limit": "1.0",
-            "memory-limit": "2Gi",
-            "name": "JupyterLab with User-Licensed Stata",
-            "image": "quay.io/cdis/jupyter-pystata-user-licensed:3.1.1",
-            "env": {
-              "FRAME_ANCESTORS": "https://healdata.org"
-            },
-            "args": [
-              "--JupyterNotebookApp.base_url=/lw-workspace/proxy/",
-              "--JupyterNotebookApp.default_url=/lab/tree/welcome.html",
-              "--JupyterNotebookApp.password=''",
-              "--JupyterNotebookApp.token=''",
-              "--JupyterNotebookApp.ip='*'",
-              "--JupyterNotebookApp.notebook_dir='/home/jovyan'",
-              "--JupyterNotebookApp.shutdown_no_activity_timeout=3600",
-              "--JupyterNotebookApp.quit_button=False"
-            ],
-            "command": [
-              "start-notebook.sh"
-            ],
-            "path-rewrite": "/lw-workspace/proxy/",
-            "use-tls": "false",
-            "ready-probe": "/lw-workspace/proxy/",
-            "lifecycle-post-start": [
-              "/bin/sh",
-              "-c",
-              "export IAM=`whoami`; rm -rf /home/$IAM/pd/dockerHome; rm -rf /home/$IAM/pd/lost+found; ln -s /data /home/$IAM/; rm /home/$IAM/pd/data; true"
             ],
             "user-uid": 1010,
             "fs-gid": 100,
@@ -328,41 +303,6 @@ hatchery:
             "command": [
               "/bin/bash",
               "/tmp/wait_for_license.sh"
-            ],
-            "path-rewrite": "/lw-workspace/proxy/",
-            "use-tls": "false",
-            "ready-probe": "/lw-workspace/proxy/",
-            "lifecycle-post-start": [
-              "/bin/sh",
-              "-c",
-              "export IAM=`whoami`; rm -rf /home/$IAM/pd/dockerHome; rm -rf /home/$IAM/pd/lost+found; ln -s /data /home/$IAM/; rm /home/$IAM/pd/data; true"
-            ],
-            "user-uid": 1010,
-            "fs-gid": 100,
-            "user-volume-location": "/home/jovyan/pd",
-            "gen3-volume-location": "/home/jovyan/.gen3"
-          },
-          {
-            "target-port": 8888,
-            "cpu-limit": "1.0",
-            "memory-limit": "2Gi",
-            "name": "Use JupyterLab with Example Analysis Notebooks",
-            "image": "quay.io/cdis/heal-notebooks:combined_tutorials__9f5b41352050e2ce606eb2cef253984018574f81",
-            "env": {
-              "FRAME_ANCESTORS": "https://healdata.org"
-            },
-            "args": [
-              "--JupyterNotebookApp.base_url=/lw-workspace/proxy/",
-              "--JupyterNotebookApp.default_url=/lab/tree/tutorial-welcome.md",
-              "--JupyterNotebookApp.password=''",
-              "--JupyterNotebookApp.token=''",
-              "--JupyterNotebookApp.ip='*'",
-              "--JupyterNotebookApp.notebook_dir='/home/jovyan'",
-              "--JupyterNotebookApp.shutdown_no_activity_timeout=3600",
-              "--JupyterNotebookApp.quit_button=False"
-            ],
-            "command": [
-              "start-notebook.sh"
             ],
             "path-rewrite": "/lw-workspace/proxy/",
             "use-tls": "false",
