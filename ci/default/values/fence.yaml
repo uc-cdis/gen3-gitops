@@ -1,5 +1,4 @@
 fence:
-  # -- (map) External Secrets settings.
   externalSecrets:
     createK8sJwtKeysSecret: false
     fenceJwtKeys: ci-fence-jwt
