@@ -399,6 +399,9 @@ fence:
       cds-760-phs004833-pnoc:
         cred: fence_bot
         region: us-east-1
+      cds-807-phs005087-brain-tumor:
+        cred: fence_bot
+        region: us-east-1
       cgci-htmcp-dlbcl-phs000235-controlled:
         cred: fence_bot
         region: us-east-1
