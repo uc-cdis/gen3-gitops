@@ -63,7 +63,7 @@ hatchery:
             "gpu": false,
             "memory-limit": "3Gi",
             "name": "Genomics (4CPU/16GB RAM, CPU only)",
-            "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/jupyter-notebook:genomics-3.5.1",
+            "image": "quay.io/cdis/jupyter-notebook:genomics-master",
             "pull_policy": "Always",
             "env": {
               "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net",
@@ -104,7 +104,7 @@ hatchery:
             "gpu": true,
             "memory-limit": "16Gi",
             "name": "Custom GPU (4CPU/16GB RAM, GPU)",
-            "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/jupyter-notebook:genomics-feat_custom-vpodc",
+            "image": "quay.io/cdis/jupyter-notebook:genomics-master",
             "pull_policy": "Always",
             "env": {
               "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net",
@@ -149,7 +149,7 @@ hatchery:
             "gpu": false,
             "memory-limit": "4Gi",
             "name": "Standard (2CPU/4GB RAM, CPU only)",
-            "image": "quay.io/cdis/jupyterlab-generic:3.5.1",
+            "image": "quay.io/cdis/jupyterlab-generic:feat_alphagenome-notebook",
             "pull_policy": "Always",
             "env": {
               "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net",
@@ -190,7 +190,7 @@ hatchery:
             "gpu": true,
             "memory-limit": "2Gi",
             "name": "AI/ML (2CPU/8GB RAM, GPU)",
-            "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/jupyter-prometheus:prometheus-3.5.1",
+            "image": "quay.io/cdis/jupyterlab-generic:feat_alphagenome-notebook",
             "pull_policy": "Always",
             "env": {
               "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net",
