@@ -41,7 +41,7 @@ arborist:
     dbcreds: canineprod-arborist
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/arborist
-    tag: '2026.10'
+    tag: '2026.12'
 aws-sigv4-proxy:
   replicaCount: 2
   esEndpoint: vpc-unfunded-gen3-metadata-2-tf3gyjftzrgm5asaxuvqxxwv2m.us-east-1.es.amazonaws.com
@@ -58,7 +58,7 @@ indexd:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/indexd
-    tag: '2026.10'
+    tag: '2026.12'
 peregrine:
   replicaCount: 2
   externalSecrets:
@@ -66,14 +66,14 @@ peregrine:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/peregrine
-    tag: '2026.10'
+    tag: '2026.12'
     pullPolicy: Always
 revproxy:
   enabled: true
   replicaCount: 2
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/nginx
-    tag: '1.31.9'
+    tag: '2026.12'
 sheepdog:
   replicaCount: 2
   externalSecrets:
@@ -81,13 +81,13 @@ sheepdog:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sheepdog
-    tag: '2026.10'
+    tag: '2026.12'
 manifestservice:
   replicaCount: 2
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/manifestservice
-    tag: '2026.10'
+    tag: '2026.12'
   externalSecrets:
     manifestserviceG3auto: canine-manifestservice-g3auto
 etl:
@@ -105,7 +105,7 @@ sower:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sower
-    tag: '2026.10'
+    tag: '2026.12'
   externalSecrets:
     pelicanserviceG3auto: canine-pelicanservice-g3auto
 ssjdispatcher:
@@ -113,8 +113,8 @@ ssjdispatcher:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/ssjdispatcher
-    tag: '2026.10'
-  indexing: quay.io/cdis/indexs3client:2026.10
+    tag: '2026.12'
+  indexing: quay.io/cdis/indexs3client:2026.12
   externalSecrets:
     credsFile: canineprod-ssjdispatcher-creds
   serviceAccountName: ssjdispatcher-service-account
@@ -134,7 +134,7 @@ metadata:
   esEndpoint: http://elasticsearch:9200
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/metadata-service
-    tag: '2026.10'
+    tag: '2026.12'
 ambassador:
   jupyterNamespace: jupyter-pods-canine
 wts:
@@ -148,13 +148,13 @@ wts:
     wtsOidcClient: caninedc-wts-client-secret
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/workspace-token-service
-    tag: '2026.10'
+    tag: '2026.12'
 hatchery:
   replicaCount: 2
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/hatchery
-    tag: '2026.10'
+    tag: '2026.12'
   hatchery:
     json: |-
       {
