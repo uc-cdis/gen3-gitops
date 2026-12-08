@@ -10,7 +10,7 @@ hatchery:
       enabled: false
     json: |
       {
-        "user-namespace": "jupyter-pods",
+        "user-namespace": "jupyter-pods-gen3-gitops-pr-2520",
         "sub-dir": "/lw-workspace",
         "user-volume-size": "2Gi",
         "shared-workspace": {
