@@ -1,7 +1,7 @@
 global:
   pdb: true
   aws:
-    account: "895962626746"
+    account: '895962626746'
     enabled: true
     secretStoreServiceAccount:
       enabled: true
@@ -20,33 +20,31 @@ global:
   postgres:
     dbCreate: false
   revproxyArn: arn:aws:acm:us-east-1:895962626746:certificate/742b0502-bcd6-45b9-8a18-921560be4432
-
 indexd:
   enabled: true
   replicaCount: 8
   image:
     repository: quay.io/cdis/indexd
     pullPolicy: Always
-    tag: "2026.10"
+    tag: '2026.12'
   env:
-    - name: "ARBORIST"
-      value: "true"
-    - name: "GEN3_DEBUG"
-      value: "False"
-    - name: "DIST"
+    - name: ARBORIST
+      value: 'true'
+    - name: GEN3_DEBUG
+      value: 'False'
+    - name: DIST
       valueFrom:
         configMapKeyRef:
           key: dist
           name: manifest-indexd
           optional: true
-
 metadata:
   enabled: true
   replicaCount: 2
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/metadata-service
     pullPolicy: Always
-    tag: "2026.10"
+    tag: '2026.12'
   externalSecrets:
     metadataG3auto: dataguids-metadata-g3auto
 portal:
@@ -55,7 +53,7 @@ portal:
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/dataguids
     pullPolicy: Always
-    tag: "1.0.2"
+    tag: '2026.12'
   nginxConf:
     serverBlock: |
       ##
@@ -133,17 +131,13 @@ portal:
               try_files $uri /index.html;
           }
       }
-
-
 revproxy:
   enabled: true
   replicaCount: 4
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/nginx
     pullPolicy: Always
-    tag: "1.31.9"
-
-
+    tag: '2026.12'
 ambdassador:
   enabled: false
 arborist:
