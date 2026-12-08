@@ -659,8 +659,22 @@ workspace-proxy:
 
   image:
     repository: quay.io/cdis/multihead-workspace-proxy
-    tag: 0.0.5
+    tag: 0.0.6
     pullPolicy: Always
+
+  # JupyterLab plugins disabled in every /lab and /doc page served to a browser (UI only).
+  # blockedPathPrefixes covers the matching server routes: /nbconvert is notebook export,
+  # /directories is the jupyter-archive download. Charts and images without support for
+  # these values ignore them.
+  disabledExtensions:
+    - "@jupyterlab/docmanager-extension:download"
+    - "@jupyterlab/filebrowser-extension:download"
+    - "@jupyterlab/notebook-extension:export"
+    - "@jupyterlab/workspaces-extension"
+    - "@hadim/jupyter-archive"
+  blockedPathPrefixes:
+    - "/nbconvert"
+    - "/directories"
 
   listenAddr: ":8080"
   jegKernelSpecPolicy: |
