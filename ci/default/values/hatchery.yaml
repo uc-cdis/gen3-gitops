@@ -40,7 +40,7 @@ hatchery:
           "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/ecs-ws-sidecar:2026.07",
           "env": {
             "NAMESPACE": "default",
-            "HOSTNAME": "vpodc.data-commons.org"
+            "HOSTNAME": "gen3-gitops-pr-2520.ci.planx-pla.net"
           },
           "args": [],
           "command": [
@@ -66,7 +66,7 @@ hatchery:
             "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/jupyter-notebook:genomics-3.5.1",
             "pull_policy": "Always",
             "env": {
-              "FRAME_ANCESTORS": "https://vpodc.data-commons.org",
+              "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net",
               "PATH": "/opt/conda/bin:/home/jovyan/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
             },
             "squashfs_mount": {
@@ -81,7 +81,7 @@ hatchery:
               "--ServerApp.default_url=/lab",
               "--ServerApp.password=''",
               "--ServerApp.disable_check_xsrf=True",
-              "--ServerApp.allow_origin='https://vpodc.data-commons.org'",
+              "--ServerApp.allow_origin='https://gen3-gitops-pr-2520.ci.planx-pla.net'",
               "--ServerApp.root_dir='/home/jovyan'",
               "--ServerApp.shutdown_no_activity_timeout=90000",
               "--FileContentsManager.always_delete_dir=True",
@@ -107,7 +107,7 @@ hatchery:
             "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/jupyter-notebook:genomics-feat_custom-vpodc",
             "pull_policy": "Always",
             "env": {
-              "FRAME_ANCESTORS": "https://vpodc.data-commons.org",
+              "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net",
               "PATH": "/opt/conda/bin:/home/jovyan/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
             },
             "squashfs_mount": {
@@ -122,7 +122,7 @@ hatchery:
               "--ServerApp.default_url=/lab",
               "--ServerApp.password=''",
               "--ServerApp.disable_check_xsrf=True",
-              "--ServerApp.allow_origin='https://vpodc.data-commons.org'",
+              "--ServerApp.allow_origin='https://gen3-gitops-pr-2520.ci.planx-pla.net'",
               "--ServerApp.root_dir='/home/jovyan/pd'",
               "--ServerApp.shutdown_no_activity_timeout=90000",
               "--FileContentsManager.always_delete_dir=True",
@@ -152,7 +152,7 @@ hatchery:
             "image": "quay.io/cdis/jupyterlab-generic:3.5.1",
             "pull_policy": "Always",
             "env": {
-              "FRAME_ANCESTORS": "https://vpodc.data-commons.org",
+              "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net",
               "PATH": "/opt/conda/bin:/home/jovyan/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
             },
             "squashfs_mount": {
@@ -167,7 +167,7 @@ hatchery:
               "--ServerApp.default_url=/lab",
               "--ServerApp.password=''",
               "--ServerApp.disable_check_xsrf=True",
-              "--ServerApp.allow_origin='https://vpodc.data-commons.org'",
+              "--ServerApp.allow_origin='https://gen3-gitops-pr-2520.ci.planx-pla.net'",
               "--ServerApp.root_dir='/home/jovyan'",
               "--ServerApp.shutdown_no_activity_timeout=90000",
               "--FileContentsManager.always_delete_dir=True",
@@ -193,7 +193,7 @@ hatchery:
             "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/jupyter-prometheus:prometheus-3.5.1",
             "pull_policy": "Always",
             "env": {
-              "FRAME_ANCESTORS": "https://vpodc.data-commons.org",
+              "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net",
               "PATH": "/opt/conda/bin:/home/jovyan/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
             },
             "squashfs_mount": {
@@ -208,7 +208,7 @@ hatchery:
               "--ServerApp.default_url=/lab",
               "--ServerApp.password=''",
               "--ServerApp.disable_check_xsrf=True",
-              "--ServerApp.allow_origin='https://vpodc.data-commons.org'",
+              "--ServerApp.allow_origin='https://gen3-gitops-pr-2520.ci.planx-pla.net'",
               "--ServerApp.root_dir='/home/jovyan'",
               "--ServerApp.shutdown_no_activity_timeout=90000",
               "--FileContentsManager.always_delete_dir=True",
@@ -234,7 +234,7 @@ hatchery:
             "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/jupyter-notebook:rcc-3.5.1",
             "pull_policy": "Always",
             "env": {
-              "FRAME_ANCESTORS": "https://vpodc.data-commons.org",
+              "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net",
               "PATH": "/opt/conda/bin:/home/jovyan/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
             },
             "squashfs_mount": {
@@ -251,7 +251,7 @@ hatchery:
               "--ServerApp.token=''",
               "--ServerApp.ip=0.0.0.0",
               "--ServerApp.disable_check_xsrf=True",
-              "--ServerApp.allow_origin='https://vpodc.data-commons.org'",
+              "--ServerApp.allow_origin='https://gen3-gitops-pr-2520.ci.planx-pla.net'",
               "--ServerApp.root_dir='/home/jovyan'",
               "--ServerApp.shutdown_no_activity_timeout=90000",
               "--ServerApp.quit_button=False",
