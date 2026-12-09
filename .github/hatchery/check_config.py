@@ -62,6 +62,10 @@ TRAIT_FLAG_RE = re.compile(r"^--([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]
 # --flag or --alias=value (e.g. --no-browser, --port=8888, --ip=0.0.0.0)
 ALIAS_FLAG_RE = re.compile(r"^--[a-z][a-z0-9-]*(=.*)?$", re.S)
 ECR_RE = re.compile(r"^\d+\.dkr\.ecr\.[a-z0-9-]+\.amazonaws\.com/")
+# A release tag ends in a dotted version: 3.5.1, genomics-3.5.1, 2026.11. Branch
+# builds are tagged with the branch name (master, main, feat_custom-vpodc) and
+# change whenever the branch does.
+RELEASE_TAG_RE = re.compile(r"(^|-)v?\d+(\.\d+)+$")
 
 # Fields that change how the workspace boots. A container is re-tested when any
 # of them changes; edits to e.g. the display name or cpu-limit alone are not
@@ -159,6 +163,18 @@ def strip_quotes(v: str) -> str:
     return v
 
 
+def is_release_tag(image: str) -> bool:
+    """True if the image is pinned by digest or tagged with a release version.
+
+    A version-shaped tag is a naming convention, not a guarantee: only a digest
+    (or tag immutability on the registry) makes an image truly immutable.
+    """
+    if "@sha256:" in image:
+        return True
+    tag = image.rsplit("/", 1)[-1].partition(":")[2]
+    return bool(RELEASE_TAG_RE.search(tag))
+
+
 def looks_like_jupyter(c: dict) -> bool:
     cmd = " ".join(c.get("command") or [])
     return bool(jupyter_flags(c.get("args") or [])) or any(
@@ -185,9 +201,9 @@ def check_container(t: Target, c: dict, idx: int, report: Findings) -> None:
     if image and ":" not in image.rsplit("/", 1)[-1] and "@" not in image:
         err("Image tag", f"image {image!r} has no tag, so every launch may get a different image.",
             "pin a released tag, e.g. `:3.5.0`.", needle=image)
-    elif image.endswith((":latest", ":master")):
-        warn("Image tag", f"image {image!r} uses a moving tag; workspaces can change without a PR here.",
-             "pin a released tag when one exists.", needle=image)
+    elif image and not is_release_tag(image):
+        warn("Image tag", f"image {image!r} is not a release tag (e.g. a branch build or :latest); workspaces can change without a PR here.",
+             "pin a released tag when one exists. Production commons are required to (see release_tags_only.py).", needle=image)
 
     cpu = str(c.get("cpu-limit", ""))
     if cpu and not CPU_RE.match(cpu):

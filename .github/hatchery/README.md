@@ -62,6 +62,46 @@ a type error there means hatchery would crash-loop.
 
 Notebooks are not executed: most need data access or credentials.
 
+## Production release-tag guard
+
+Separate from the advisory validation above, and a gate rather than advice:
+`release_tags_only.py`, run by `.github/workflows/prod_image_guard.yaml`,
+fails when a **production** commons runs a workspace image that is not pinned
+to a release. Guarded commons (the `GUARDED` list in the script): MC2DP
+(`pdp-commons/mc2dp.data-commons.org`) and VPODC
+(`vadcprod/vpodc.data-commons.org`). Preprod and dev commons are not guarded;
+that is where branch images get tested.
+
+An image passes if it is pinned by `@sha256:` digest or its tag ends in a
+version: `3.5.1`, `genomics-3.5.1`, `2026.11`. It fails if it has no tag, or a
+branch-style tag: `master`, `main`, `latest`, `genomics-feat_custom-vpodc`.
+Every workspace container and the sidecar are checked. The version rule is a
+naming convention, not immutability; only a digest (or tag immutability on the
+registry) guarantees an image cannot change.
+
+- **On pull requests** only images the PR adds or changes are checked, so an
+  image already in production does not turn unrelated PRs red.
+- **Run manually** (Actions → Prod Hatchery Image Guard → Run workflow) to check
+  every image, existing ones included. This is how to list what still has to be
+  moved to a release tag, and to re-run after fixing it. It currently fails on
+  the VPODC `genomics-feat_custom-vpodc` workspace until that image is replaced
+  with a release tag.
+- It is **not a required check** (that is a branch protection setting), so a
+  failure is a red check, not a merge block. The workflow has no `paths` filter
+  so it can be made required later without leaving unrelated PRs pending.
+- A guarded path that no longer has a values file (the commons directory was
+  renamed) fails with a pointer to `GUARDED`, rather than silently guarding
+  nothing.
+
+The advisory check shares the same rule: any workspace image that is not a
+release tag gets a warning in every commons, not just the guarded ones.
+
+```sh
+python3 .github/hatchery/release_tags_only.py --all
+python3 .github/hatchery/release_tags_only.py --base origin/master
+python3 .github/hatchery/release_tags_only.py --self-test
+```
+
 ## Private ECR images
 
 Images in `*.dkr.ecr.*.amazonaws.com` need registry credentials. Set the
@@ -89,6 +129,7 @@ python3 .github/hatchery/report.py build report.md   # the PR comment
 | File | Role |
 |---|---|
 | `check_config.py` | renders each commons' hatchery.json, static checks, smoke-test matrix |
+| `release_tags_only.py` | blocking check: production commons must use release-tagged workspace images |
 | `loader/` | Go: unknown keys and `hatchery.LoadConfig`, using hatchery's own types |
 | `smoke_test.py` | boots one workspace container in Docker |
 | `in_image/` | scripts run inside the workspace image with its own Python (flags, notebooks) |

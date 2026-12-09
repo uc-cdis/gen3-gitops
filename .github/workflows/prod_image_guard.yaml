@@ -1,0 +1,59 @@
+name: Prod Hatchery Image Guard
+
+# Production commons (MC2DP, VPODC) must run hatchery workspace images pinned to
+# a release tag, never a branch build such as master or feat_*. See
+# .github/hatchery/release_tags_only.py for the rule and the guarded commons.
+#
+# Pull requests: checks only the images the PR adds or changes.
+# Run workflow (manual): checks every image, existing ones included. Use it to
+# list images that still need moving to a release tag, and to re-run after
+# fixing them.
+#
+# There is deliberately no `paths` filter: the job takes seconds when no guarded
+# file changed, and a path-filtered workflow cannot be made a required check
+# (a skipped required check stays pending forever).
+#
+# Not currently a required check in branch protection, so a failure is a red
+# check rather than a merge block.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prod-image-guard-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    name: Release tags only
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Self-test
+        run: python3 .github/hatchery/release_tags_only.py --self-test
+
+      - name: Check production workspace images
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            mode=(--base "origin/$BASE_REF")
+          else
+            mode=(--all)
+          fi
+          python3 .github/hatchery/release_tags_only.py "${mode[@]}"
