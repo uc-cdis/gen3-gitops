@@ -510,14 +510,16 @@ wts:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/workspace-token-service
     tag: '2026.10'
 cohort-middleware:
-  # disabled until Secrets Manager unfunded-vpodc-preprod-cohort-middleware-g3auto exists
   enabled: true
   replicaCount: 2
-  externalSecrets:
-    cohortMiddlewareG3Auto: unfunded-vpodc-preprod-cohort-middleware-g3auto
+  # Atlas DB host/port/db from the ohdsi creds; username/password from the read-only role
+  # created by ohdsi-webapi.postgres.appUser (gen3-helm#772). No g3auto secret needed.
+  atlasDbCredsSecret: ohdsi-webapi-dbcreds
+  atlasDbUserSecret: ohdsi-webapi-app-dbcreds
   image:
-    repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/cohort-middleware
-    tag: VA-2026.03.18
+    # TODO: back to a VA ECR release once cohort-middleware#146 (env var config) is released
+    repository: quay.io/cdis/cohort-middleware
+    tag: feat_config-from-env-vars
 dashboard:
   # disabled until IAM role unfunded-vpodc-preprod-dashboard-access exists
   enabled: false
@@ -651,6 +653,13 @@ ohdsi-webapi:
   externalSecrets:
     dbcreds: unfunded-vpodc-preprod-ohdsi-creds
     createK8sOhdsiWebApiConfigSecret: true
+  postgres:
+    # read-only Atlas DB role for cohort-middleware (gen3-helm#772)
+    appUser:
+      enabled: true
+      username: cohort_middleware_ro_vpodc_preprod
+      generateSecret: true
+      readOnly: true
 workspace-proxy:
   enabled: true
   deploymentNamespace: vpodc-preprod
