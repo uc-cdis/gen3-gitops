@@ -511,7 +511,7 @@ wts:
     tag: '2026.10'
 cohort-middleware:
   # disabled until Secrets Manager unfunded-vpodc-preprod-cohort-middleware-g3auto exists
-  enabled: false
+  enabled: true
   replicaCount: 2
   externalSecrets:
     cohortMiddlewareG3Auto: unfunded-vpodc-preprod-cohort-middleware-g3auto
