@@ -79,19 +79,45 @@ Every workspace container and the sidecar are checked. The version rule is a
 naming convention, not immutability; only a digest (or tag immutability on the
 registry) guarantees an image cannot change.
 
-- **On pull requests** only images the PR adds or changes are checked, so an
-  image already in production does not turn unrelated PRs red.
-- **Run manually** (Actions → Prod Hatchery Image Guard → Run workflow) to check
-  every image, existing ones included. This is how to list what still has to be
-  moved to a release tag, and to re-run after fixing it. It currently fails on
-  the VPODC `genomics-feat_custom-vpodc` workspace until that image is replaced
-  with a release tag.
-- It is **not a required check** (that is a branch protection setting), so a
-  failure is a red check, not a merge block. The workflow has no `paths` filter
-  so it can be made required later without leaving unrelated PRs pending.
-- A guarded path that no longer has a values file (the commons directory was
-  renamed) fails with a pointer to `GUARDED`, rather than silently guarding
-  nothing.
+A guarded path that no longer has a values file (the commons directory was
+renamed) fails with a pointer to `GUARDED`, rather than silently guarding
+nothing.
+
+### Why it does not block today, and how to make it block
+
+Whether a violation stops a merge is decided by three separate things:
+
+1. **The script fails.** It exits 1 whenever a checked image is not a release
+   tag. That is the guard itself.
+2. **Which images are checked depends on how it runs.**
+   - *On pull requests* (`--base origin/<base branch>`) only images the PR adds
+     or changes are checked. The script reads the same values file at the merge
+     base and treats every image string already there as known, so an image
+     already in production does not turn unrelated PRs red. Today that is the
+     VPODC `genomics-feat_custom-vpodc` workspace. Adding a new non-release
+     image, or changing an image to another non-release tag, does fail. (Images
+     are matched by string, so reusing an existing image in a second container
+     is not re-flagged.)
+   - *Run manually* (Actions → Prod Hatchery Image Guard → Run workflow, which
+     is `--all`) every image is checked, existing ones included. This is how to
+     list what still has to be moved to a release tag, and to re-run after
+     fixing it. It fails today on `genomics-feat_custom-vpodc` until that image
+     is replaced with a release tag.
+3. **A failing check only blocks the merge if it is a required status check.**
+   That is a branch protection or ruleset setting on GitHub, not code in this
+   repo, and it is not set. So a failure is a red check, not a merge block.
+
+To make it block, a repo admin adds the check named **Release tags only** as a
+required status check for `master` (Settings → Branches, or Settings → Rules →
+Rulesets). Nothing has to be fixed first: because of (2), the existing image
+does not fail PRs. Only manual runs stay red until it is replaced.
+
+The workflow deliberately has no `paths` filter. GitHub leaves the checks of a
+workflow that was skipped by path filtering in a "Pending" state, and a pull
+request that requires a Pending check cannot merge (it shows "Waiting for status
+to be reported"). With no filter the job always reports, and it takes seconds
+when no guarded file changed, so it is safe to require. If it is made required,
+do not add `paths:` to `prod_image_guard.yaml`.
 
 The advisory check shares the same rule: any workspace image that is not a
 release tag gets a warning in every commons, not just the guarded ones.
