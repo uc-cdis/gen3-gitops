@@ -9,6 +9,14 @@ name: Prod Hatchery Image Guard
 # list images that still need moving to a release tag, and to re-run after
 # fixing them.
 #
+# Besides the tag, every image must exist in its registry (`docker manifest
+# inspect`, no layers downloaded). A tag can look like a release and never have
+# been pushed. Private ECR images can only be looked up with credentials: set
+# the repository variable HATCHERY_ECR_ROLE_ARN (the same one the Jupyter smoke
+# test uses) to a GitHub-OIDC role that can pull from ECR. Without it ECR images
+# are reported as "cannot verify" and the run fails, on purpose: a quiet skip is
+# how a nonexistent tag got through.
+#
 # There is deliberately no `paths` filter: the job takes seconds when no guarded
 # file changed, and a path-filtered workflow cannot be made a required check
 # (a skipped required check stays pending forever).
@@ -32,6 +40,11 @@ jobs:
     name: Release tags only
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write # only used to log in to ECR when HATCHERY_ECR_ROLE_ARN is set
+    env:
+      ECR_ROLE: ${{ vars.HATCHERY_ECR_ROLE_ARN }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -47,6 +60,17 @@ jobs:
       - name: Self-test
         run: python3 .github/hatchery/release_tags_only.py --self-test
 
+      - name: Configure AWS credentials for private ECR images
+        if: env.ECR_ROLE != ''
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ env.ECR_ROLE }}
+          aws-region: us-east-1
+
+      - name: Log in to ECR
+        if: env.ECR_ROLE != ''
+        uses: aws-actions/amazon-ecr-login@v2
+
       - name: Check production workspace images
         env:
           BASE_REF: ${{ github.base_ref }}
@@ -56,4 +80,4 @@ jobs:
           else
             mode=(--all)
           fi
-          python3 .github/hatchery/release_tags_only.py "${mode[@]}"
+          python3 .github/hatchery/release_tags_only.py "${mode[@]}" --check-registry

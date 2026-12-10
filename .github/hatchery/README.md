@@ -83,6 +83,37 @@ A guarded path that no longer has a values file (the commons directory was
 renamed) fails with a pointer to `GUARDED`, rather than silently guarding
 nothing.
 
+### The image must exist, which needs registry credentials
+
+A tag that looks like a release may never have been pushed. A workspace that
+points at it fails to start with ImagePullBackOff, and nothing else here
+notices: `jupyter-notebook:0.0.1212121` passed the tag-shape rule above, and the
+Jupyter smoke test skipped it because it had no credentials to pull a private
+image. So the workflow passes `--check-registry`, which looks every checked
+image up with `docker manifest inspect` (one request, no layers downloaded) and
+fails when it is not there.
+
+- **Public images** (`quay.io/...`) are looked up anonymously.
+- **Private ECR images** can only be looked up with credentials; unauthenticated,
+  ECR answers `no basic auth credentials` whether or not the tag exists. Set the
+  repository variable `HATCHERY_ECR_ROLE_ARN` to a GitHub-OIDC role that can pull
+  from ECR (the same variable the smoke test uses, see "Private ECR images").
+  The workflow then assumes it and logs in to ECR before running the guard.
+- **Without credentials** the guard fails with "cannot verify that image ... exists"
+  rather than skipping. This is deliberate: the smoke test's quiet skip is how a
+  nonexistent tag got through. Until the variable is set, a PR that adds or
+  changes a private image shows a red guard.
+- Setting the variable also makes the smoke test really pull and boot private
+  images (multi-GB, up to 45 minutes per container) for every commons.
+
+Three different problems are reported, all failing: the image **does not exist**,
+it **cannot be verified** (registry refused: missing credentials or no pull
+permission), or the lookup **failed** (network, timeout, no `docker`).
+
+As with the tag rule, a pull request only looks up images it adds or changes, so
+an image deleted from the registry later (for example by an ECR lifecycle rule)
+shows up in a manual run, not on unrelated PRs.
+
 ### Why it does not block today, and how to make it block
 
 Whether a violation stops a merge is decided by three separate things:
@@ -126,14 +157,21 @@ release tag gets a warning in every commons, not just the guarded ones.
 python3 .github/hatchery/release_tags_only.py --all
 python3 .github/hatchery/release_tags_only.py --base origin/master
 python3 .github/hatchery/release_tags_only.py --self-test
+
+# also check that the images exist; quay.io works as is, ECR needs a login first
+aws ecr get-login-password --region us-east-1 \
+  | docker login --username AWS --password-stdin 707767160287.dkr.ecr.us-east-1.amazonaws.com
+python3 .github/hatchery/release_tags_only.py --all --check-registry
 ```
 
 ## Private ECR images
 
 Images in `*.dkr.ecr.*.amazonaws.com` need registry credentials. Set the
 repository variable `HATCHERY_ECR_ROLE_ARN` to an IAM role that trusts this
-repo via GitHub OIDC and can pull from ECR. Without it, those containers are
-skipped with a warning instead of failing.
+repo via GitHub OIDC and can pull from ECR. Without it, the Jupyter smoke test
+skips those containers with a warning instead of failing, so a nonexistent
+private image is **not** caught there. The production guard
+(`release_tags_only.py`) does not skip: it fails with "cannot verify".
 
 ## Running locally
 
@@ -155,7 +193,7 @@ python3 .github/hatchery/report.py build report.md   # the PR comment
 | File | Role |
 |---|---|
 | `check_config.py` | renders each commons' hatchery.json, static checks, smoke-test matrix |
-| `release_tags_only.py` | blocking check: production commons must use release-tagged workspace images |
+| `release_tags_only.py` | blocking check: production commons must use release-tagged workspace images that exist in their registry |
 | `loader/` | Go: unknown keys and `hatchery.LoadConfig`, using hatchery's own types |
 | `smoke_test.py` | boots one workspace container in Docker |
 | `in_image/` | scripts run inside the workspace image with its own Python (flags, notebooks) |
