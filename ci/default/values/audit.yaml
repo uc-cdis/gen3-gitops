@@ -1,5 +1,5 @@
 audit:
-  replicaCount: 2
+  replicaCount: 3
   env:
     - name: ARBORIST_URL
       valueFrom:
