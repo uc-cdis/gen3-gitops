@@ -1,0 +1,95 @@
+{
+  "navigation": {
+    "hideUnauthorizedLinks": false,
+    "classNames": {
+      "root": "pl-1 mr-0.5 bg-base-max text-primary opacity-100 hover:opacity-100 data-disabled:opacity-35 data-disabled:hover:text-primary data-disabled:hover:opacity-35",
+      "item": "py-2 px-4 hover:bg-base-lightest hover:text-base-contrast",
+      "navigationPanel": "bg-base-max text-primary",
+      "icon": "data-disabled:opacity-50"
+    },
+    "logo": {
+      "src": "/images/murtha_cancer_center_logo.jpg",
+      "height": 100,
+      "width": 100,
+      "href": "/"
+    },
+    "items": [
+      {
+        "icon": "gen3:exploration",
+        "href": "/Explorer",
+        "name": "Exploration",
+        "tooltip": {
+          "loginRequired": "You don't have access to this section. Please log in.",
+          "unauthorized": "You don't have access to this section. Please request access.",
+          "authorized": "The Exploration Page enables discovery of the data at the subject level and features a cohort builder."
+        }
+      },
+      {
+        "icon": "gen3:analysis",
+        "href": "/DataConnections",
+        "name": "Data Connections",
+        "tooltip": {
+          "loginRequired": "You don't have access to this section. Please log in.",
+          "unauthorized": "You don't have access to this section. Please request access.",
+          "authorized": "View the metadata data schemas."
+        }
+      },
+      {
+        "icon": "gen3:analysis",
+        "href": "/Analysis",
+        "name": "Analysis",
+        "tooltip": {
+          "loginRequired": "You don't have access to this section. Please log in.",
+          "unauthorized": "You don't have access to this section. Please request access.",
+          "authorized": "Learn how to use Jupyter Notebooks to explore and visualize data available by running a tutorial notebook, or use one of these examples as a launching point for your own custom analysis."
+        }
+      },
+      {
+        "icon": "gen3:list",
+        "href": "/DataLibrary",
+        "name": "Data Library",
+        "tooltip": {
+          "loginRequired": "You don't have access to this section. Please log in.",
+          "unauthorized": "You don't have access to this section. Please request access.",
+          "authorized": "Create and manage lists of data"
+        }
+      },
+      {
+        "name": "Workspaces",
+        "href": "/Workspaces",
+        "icon": "gen3:workspace",
+        "tooltip": {
+          "loginRequired": "You don't have access to this section. Please log in.",
+          "unauthorized": "You don't have access to Workspace. Please make a request to apply for access.",
+          "authorized": "Gen3 workspaces are secure data analysis environments in the cloud that can access data from one or more data resources."
+        },
+        "enabledWithNoAccess": true
+      },
+      {
+        "icon": "gen3:profile",
+        "href": "/Profile",
+        "name": "Profile",
+        "tooltip": {
+          "loginRequired": "You don't have access to this section. Please log in.",
+          "unauthorized": "You don't have access to Workspace. Please request access.",
+          "authorized": "Create API keys for programmatic data access, and review your authorization privileges to datasets and services."
+        }
+      }
+    ]
+  },
+  "topBar": {
+    "items": [
+      {
+        "href": "https://uc-cdis.github.io/platform-citation/mc2dp-cite/",
+        "name": "Cite MC2DP",
+        "newWindow": true
+      },
+      {
+        "href": "https://uc-cdis.github.io/mc2dp-docs/",
+        "name": "Documentation",
+        "newWindow": true
+      }
+    ],
+    "loginButtonVisibility": "hidden"
+  }
+}
