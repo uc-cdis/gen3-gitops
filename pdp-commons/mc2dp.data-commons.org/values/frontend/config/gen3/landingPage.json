@@ -1,0 +1,36 @@
+{
+  "body": [
+    {
+      "title": {
+        "text": "The Murtha Cancer Center Data Platform",
+        "level": 2
+      }
+    },
+    {
+      "splitarea": {
+        "left": [
+          {
+            "text": "<strong>The Murtha Cancer Center Data Platform (MC2DP)</strong> is a data mesh. The goal of the <strong>MC2DP</strong> is to discover and study advanced precision technologies that will enable prevention, early detection, and enhanced treatments of cancers potentially arising due to exposures to environmental contaminants and toxin hazards by military service members and veterans. <br/> The vision of <strong>MC2DP</strong> is to integrate federal scientific platforms with public-private innovators revealing the impact of service-related exposures to environmental contaminants and toxin hazards and developing prevention and early detection approaches and advanced treatments of cancers arising from these exposures."
+          },
+          {
+            "link": {
+              "href": "/Explorer",
+              "text": "Discover Data"
+            }
+          }
+        ],
+        "right": [
+          {
+            "image": {
+              "src": "https://gen3.org/figs/kv.svg",
+              "alt": "Gen3 Data Platform"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "break": "standard"
+    }
+  ]
+}

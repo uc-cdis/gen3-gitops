@@ -1,0 +1,372 @@
+[
+  {
+    "tabTitle": "Subjects",
+    "chartsSection": {
+      "title": "Charts",
+      "enabled": true,
+      "showLegends": {
+        "enabled": true
+      },
+      "charts": {
+        "gen3_discovery.subject_primary_disease": {
+          "chartType": "horizontalStacked",
+          "title": "Primary Disease",
+          "showLegendInChart": false
+        },
+        "gen3_discovery.subject_type_of_exposures": {
+          "chartType": "horizontalStacked",
+          "title": "Type of Exposure",
+          "showLegendInChart": false
+        },
+        "gen3_discovery.subject_cancer_stage": {
+          "chartType": "horizontalStacked",
+          "title": "Cancer Stage",
+          "showLegendInChart": false
+        },
+        "gen3_discovery.subject_gender": {
+          "chartType": "horizontalStacked",
+          "title": "Biological Sex",
+          "showLegendInChart": false
+        }
+      }
+    },
+    "filters": {
+      "tabs": [
+        {
+          "title": "Subjects",
+          "fields": [
+            "gen3_discovery.data_source",
+            "gen3_discovery.data_source_project",
+            "gen3_discovery.is_data_files",
+            "gen3_discovery.subject_primary_disease",
+            "gen3_discovery.subject_cancer_type",
+            "gen3_discovery.subject_metastasis",
+            "gen3_discovery.subject_type_of_exposures",
+            "gen3_discovery.subject_cancer_stage",
+            "gen3_discovery.subject_cancer_grade"
+          ],
+          "fieldsConfig": {
+            "gen3_discovery.data_source": {
+              "field": "gen3_discovery.data_source",
+              "label": "Data Source",
+              "description": "Data sources providing data to the platform. See the 'Data Connections' tab for more information. When multiple data commons names appear separated by commas, this indicates the subject's crosswalk across those data sources.",
+              "moveValuesToBottom": [
+                "aggregated data",
+                "Metabolomics",
+                "no data"
+              ]
+            },
+            "gen3_discovery.data_source_project": {
+              "field": "gen3_discovery.data_source_project",
+              "label": "Data Source Project",
+              "description": "Lists the project(s) within each data source (e.g., APOLLO, PROMETHEUS, VA projects).",
+              "moveValuesToBottom": [
+                "no data"
+              ]
+            },
+            "gen3_discovery.is_data_files": {
+              "field": "gen3_discovery.is_data_files",
+              "label": "Has data files",
+              "description": "Indicates whether the aggregated subject has files available from at least one data source.",
+              "moveValuesToBottom": [
+                "False"
+              ]
+            },
+            "gen3_discovery.subject_primary_disease": {
+              "field": "gen3_discovery.subject_primary_disease",
+              "label": "Primary Disease",
+              "description": "Lists the primary disease(s) for a subject, aggregated across data sources. Comma-separated values indicate different primary diseases reported for the same patient across different data sources.",
+              "moveValuesToBottom": [
+                "no data"
+              ]
+            },
+            "gen3_discovery.subject_cancer_type": {
+              "field": "gen3_discovery.subject_cancer_type",
+              "label": "Cancer Type",
+              "description": "Lists the cancer type(s) for a subject, aggregated across data sources. Comma-separated values indicate different cancer types reported for the same patient across different data sources.",
+              "moveValuesToBottom": [
+                "no data"
+              ]
+            },
+            "gen3_discovery.subject_metastasis": {
+              "field": "gen3_discovery.subject_metastasis",
+              "label": "Metastasis",
+              "description": "Indicates whether the cancer has spread from the primary site to distant parts of the body (Yes, No, or No Data).",
+              "moveValuesToBottom": [
+                "no data"
+              ]
+            },
+            "gen3_discovery.subject_type_of_exposures": {
+              "field": "gen3_discovery.subject_type_of_exposures",
+              "label": "Type of Exposure",
+              "description": "Lists aggregated subjects with exposure data present, along with the count of subjects exposed to each type of exposure.",
+              "moveValuesToBottom": [
+                "no data"
+              ]
+            },
+            "gen3_discovery.subject_cancer_stage": {
+              "field": "gen3_discovery.subject_cancer_stage",
+              "label": "Cancer Stage",
+              "description": "Shows how far the cancer has progressed for the aggregated subject, based on standard staging classifications.",
+              "moveValuesToBottom": [
+                "no data"
+              ]
+            },
+            "gen3_discovery.subject_cancer_grade": {
+              "field": "gen3_discovery.subject_cancer_grade",
+              "label": "Cancer Grade",
+              "description": "Reflects how abnormal the cancer cells appear under a microscope for the aggregated subject, which can indicate how quickly the cancer is likely to grow or spread.",
+              "moveValuesToBottom": [
+                "Unknown",
+                "no data"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "table": {
+      "enabled": true,
+      "detailsConfig": {
+        "panel": "queryRowDetails",
+        "panelContainer": "drawer",
+        "mode": "click",
+        "idField": "gen3_discovery.mc2dp_global_id",
+        "title": "Details",
+        "dataPath": "gen3_discovery",
+        "simpleDetailsView": {
+          "fieldsToShow": [
+            {
+              "groupWidth": "full",
+              "includeName": false,
+              "fields": [
+                {
+                  "name": "MC2DP Global ID",
+                  "field": "mc2dp_global_id",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Data Source ID",
+                  "field": "subject_id_list",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Related Project",
+                  "field": "data_source_project",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Data Source",
+                  "field": "data_source",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Synthetic Data",
+                  "field": "is_synthetic",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Race",
+                  "field": "subject_race",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Biological Sex",
+                  "field": "subject_gender",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Ethnicity",
+                  "field": "subject_ethnicity",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Primary Disease",
+                  "field": "subject_primary_disease",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Cancer Type",
+                  "field": "subject_cancer_type",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Metastasis",
+                  "field": "subject_metastasis",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Cancer Grade",
+                  "field": "subject_cancer_grade",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Cancer Stage",
+                  "field": "subject_cancer_stage",
+                  "contentType": "string"
+                },
+                {
+                  "name": "Type of Exposure",
+                  "field": "subject_type_of_exposures",
+                  "contentType": "string"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "fields": [
+        "gen3_discovery.mc2dp_global_id",
+        "gen3_discovery.subject_cancer_type",
+        "gen3_discovery.subject_primary_disease",
+        "gen3_discovery.subject_metastasis",
+        "gen3_discovery.subject_cancer_grade",
+        "gen3_discovery.subject_cancer_stage",
+        "gen3_discovery.subject_type_of_exposures",
+        "gen3_discovery.subject_gender",
+        "gen3_discovery.subject_race",
+        "gen3_discovery.subject_ethnicity",
+        "gen3_discovery.is_synthetic",
+        "gen3_discovery.data_source_project",
+        "gen3_discovery.data_source",
+        "gen3_discovery.subject_id_list"
+      ],
+      "columns": {
+        "gen3_discovery.mc2dp_global_id": {
+          "title": "MC2DP GLOBAL ID"
+        },
+        "gen3_discovery.subject_cancer_type": {
+          "title": "CANCER TYPE"
+        },
+        "gen3_discovery.subject_primary_disease": {
+          "title": "PRIMARY DISEASE"
+        },
+        "gen3_discovery.subject_metastasis": {
+          "title": "METASTASIS"
+        },
+        "gen3_discovery.subject_cancer_grade": {
+          "title": "CANCER GRADE"
+        },
+        "gen3_discovery.subject_cancer_stage": {
+          "title": "CANCER STAGE"
+        },
+        "gen3_discovery.subject_type_of_exposures": {
+          "title": "TYPE OF EXPOSURE"
+        },
+        "gen3_discovery.subject_id_list": {
+          "title": "DATA SOURCE ID"
+        },
+        "gen3_discovery.subject_gender": {
+          "title": "BIOLOGICAL SEX"
+        },
+        "gen3_discovery.subject_race": {
+          "title": "RACE"
+        },
+        "gen3_discovery.subject_ethnicity": {
+          "title": "ETHNICITY"
+        },
+        "gen3_discovery.is_synthetic": {
+          "title": "SYNTHETIC DATA"
+        },
+        "gen3_discovery.data_source_project": {
+          "title": "RELATED PROJECT"
+        },
+        "gen3_discovery.data_source": {
+          "title": "DATA SOURCE"
+        }
+      }
+    },
+    "dropdowns": {
+      "download-table": {
+        "title": "Download Table",
+        "leftIcon": "gen3:download",
+        "rightIcon": "gen3:chevron-down",
+        "dropdownItems": [
+          {
+            "enabled": true,
+            "type": "data-json",
+            "title": "JSON",
+            "leftIcon": "datafile",
+            "rightIcon": "download",
+            "action": "data-json",
+            "actionArgs": {
+              "filename": "murtha_studies.json",
+              "rootPath": "gen3_discovery"
+            }
+          },
+          {
+            "enabled": true,
+            "type": "data-csv",
+            "title": "CSV",
+            "leftIcon": "datafile",
+            "rightIcon": "download",
+            "action": "data-csv",
+            "actionArgs": {
+              "filename": "data_table.csv"
+            }
+          }
+        ]
+      }
+    },
+    "buttons": [
+      {
+        "enabled": true,
+        "type": "cohortDataFilesToDataLibrary",
+        "title": "Add Cohort Files To DataLibrary List",
+        "tooltip": "Add all files in the cohort to a DataLibrary list.",
+        "leftIcon": "datafile",
+        "actionArgs": {
+          "dataPath": "gen3_discovery.data_files",
+          "fileIndex": "metadata",
+          "cohortIndex": "metadata",
+          "datasetIdField": "dataset_id",
+          "fileIdField": "file_unique_identifier",
+          "fileFields": [
+            "gen3_discovery.data_files.file_data_size",
+            "gen3_discovery.data_files.file_data_source",
+            "gen3_discovery.data_files.file_data_source_id",
+            "gen3_discovery.data_files.file_data_source_project",
+            "gen3_discovery.data_files.file_data_type",
+            "gen3_discovery.data_files.file_download_url",
+            "gen3_discovery.data_files.file_number_of_files",
+            "gen3_discovery.data_files.file_permission",
+            "gen3_discovery.data_files.file_subtype",
+            "gen3_discovery.data_files.file_unique_identifier",
+            "gen3_discovery.data_files.mc2dp_global_id"
+          ],
+          "libraryDataItemMapping": {
+            "size": "file_data_size",
+            "file_type": "file_data_type",
+            "name": "file_data_source",
+            "dataset_guid": "mc2dp_global_id",
+            "dataset_id": "mc2dp_global_id",
+            "url": "file_download_url",
+            "id": "file_unique_identifier",
+            "guid": "file_unique_identifier"
+          }
+        }
+      }
+    ],
+    "loginForDownload": false,
+    "guppyConfig": {
+      "dataType": "metadata",
+      "nodeCountTitle": "Subject",
+      "fieldMapping": [
+        {
+          "field": "gen3_discovery.mc2dp_global_id",
+          "name": "Subject ID"
+        }
+      ],
+      "manifestMapping": {
+        "resourceIndexType": "file",
+        "resourceIdField": "object_id",
+        "referenceIdFieldInResourceIndex": "subject_id",
+        "referenceIdFieldInDataIndex": "subject_id"
+      },
+      "accessibleFieldCheckList": [
+        "gen3_discovery.authz"
+      ],
+      "accessibleValidationField": "gen3_discovery.subject_id"
+    }
+  }
+]

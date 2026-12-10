@@ -1,0 +1,186 @@
+<div class="data-connections">
+  <style>
+    .data-connections { margin: 2.5rem; }
+    .data-connections h1 { margin: 0; font-size: 2.125rem; line-height: 1.3; font-weight: 700; }
+    .data-connections table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #dee2e6;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+    }
+    .data-connections th,
+    .data-connections td { padding: 0.625rem; text-align: left; }
+    .data-connections th + th,
+    .data-connections td + td { border-left: 1px solid #dee2e6; }
+    .data-connections tr { border-bottom: 1px solid #dee2e6; }
+    .data-connections tbody tr:last-child { border-bottom: none; }
+    .data-connections tbody tr:nth-of-type(odd) { background-color: #f8f9fa; }
+    .data-connections .description { width: 24rem; }
+    .data-connections summary {
+      display: block;
+      width: fit-content;
+      list-style: none;
+      cursor: pointer;
+      color: var(--mantine-color-anchor, #228be6);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .data-connections summary::-webkit-details-marker { display: none; }
+    .data-connections summary:hover { text-decoration: underline; }
+    .data-connections .hide-label,
+    .data-connections details[open] .show-label { display: none; }
+    .data-connections details[open] .hide-label { display: inline; }
+    .data-connections .bg-green-100 { background-color: #dcfce7; }
+    .data-connections .bg-orange-100 { background-color: #ffedd5; }
+    .data-connections .bg-red-100 { background-color: #fee2e2; }
+  </style>
+  <h1>Data Connections</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Source</th>
+        <th>Cohort / Study</th>
+        <th>Data Type</th>
+        <th>Data Description</th>
+        <th>Connection Type</th>
+        <th>Connection Status</th>
+        <th># Patients Available/Expected</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Renal Cell Carcinoma (RCC) (Pre-publication)</td>
+        <td>Cohort F (VABio Legacy/APOLLO5 cohort). A subset of individuals have RCC.</td>
+        <td>Entire Cohort F contains: Clinical OMOP CDM (n=348), Primary Oncology (n=314), Epidemiology (n=534), Genomics (n=49), RCC cohort (n=23)</td>
+        <td class="description">RCC is a pre-release collection of data for an Analysis Working Group, with data drawn from multiple sources rather than from a single data source. The sources contributing to it are: (1) Clinical OMOP CDM: <details><summary><span class="show-label">Show full description</span><span class="hide-label">Hide full description</span></summary>longitudinal clinical EHR data in OMOP CDM format for all Veterans in Cohort F, including RCC and non-RCC cases. For RCC, clear cell kidney adenocarcinomas, papillary or mixed cell kidney adenocarcinomas, and kidney renal cell carcinomas including chromophobe type are represented. (2) Primary Oncology: data for all Veterans in Cohort F, including RCC and non-RCC cases, with histology diagnosis based on ICDO3X, primary site, date of diagnosis, tumor morphology, surgery and treatment details among others. Targeted variables based on Histology ICDO3X, primary site and date of diagnosis were used for the RCC pilot analysis, focusing only on the cohort with RCC. (3) Epidemiology: questionnaire data for all Veterans in Cohort F, including RCC and non-RCC cases, covering exposure information on smoking, alcohol, military exposures and military branch association. The RCC pilot analysis used only the epidemiology data specific to the RCC cohort. (4) Genomics: whole genome sequencing data processed using the DRAGEN pipeline, consisting of somatic DNA mutations (MAF), somatic copy number mutations, tumor gene expression and germline VCFs from 49 individuals. The RCC pilot analysis was conducted on genomic data specific to the RCC cohort.</details></td>
+        <td>Clinical OMOP CDM data for Cohort F connected to ATLAS and PLP apps (VPODC). Primary Oncology, Epidemiology and Genomics connected to secure workspaces in VPODC/MC2DP</td>
+        <td>[Pre-release - Real Data]</td>
+        <td>RCC cohort (n = 23)</td>
+      </tr>
+      <tr>
+        <td>VPODC</td>
+        <td>VA-REPOP</td>
+        <td>Longitudinal clinical, targeted sequencing, Imaging</td>
+        <td class="description">Multi-modality radiology imaging (DICOM) for pan-cancer VA/DoD/NCI participants</td>
+        <td>API</td>
+        <td class="bg-green-100">[Established - Real Data]</td>
+        <td>819/819 Imaging data for 10 patients received</td>
+      </tr>
+      <tr>
+        <td>VPODC</td>
+        <td>VABio/ APOLLO 5/ Prometheus 8A</td>
+        <td>Longitudinal clinical, targeted sequencing, Imaging</td>
+        <td class="description">Longitudinal clinical (OMOP CDM), targeted sequencing, and imaging data for Veterans</td>
+        <td>API</td>
+        <td class="bg-red-100">[No Clinical Data, Imaging Data Received - Connection Pending]</td>
+        <td>0/1878 Imaging data for 24 patients</td>
+      </tr>
+      <tr>
+        <td>GDC</td>
+        <td>APOLLO LUAD</td>
+        <td>Genomics</td>
+        <td class="description">Lung adenocarcinoma data with clinical metadata (cancer type, stage, exposure, diagnosis) and associated genomic files (aligned reads and structural rearrangements)</td>
+        <td>API</td>
+        <td class="bg-green-100">[Established - Real Data]</td>
+        <td>87/87</td>
+      </tr>
+      <tr>
+        <td>PDC</td>
+        <td>APOLLO LUAD</td>
+        <td>Proteomics</td>
+        <td class="description">Proteomic and phosphoproteomic profiling of lung adenocarcinoma with clinical information, including raw and processed mass spectra, peptide spectral matches, and protein assembly files.</td>
+        <td>API</td>
+        <td class="bg-green-100">[Established - Real Data]</td>
+        <td>100/100</td>
+      </tr>
+      <tr>
+        <td>GDC</td>
+        <td>APOLLO OV</td>
+        <td>Genomics</td>
+        <td class="description">Genomic and clinical data for ovarian epithelial neoplasms, including whole genome sequencing (WGS) and RNA-Seq files</td>
+        <td>API</td>
+        <td class="bg-green-100">[Established - Real Data]</td>
+        <td>70/70</td>
+      </tr>
+      <tr>
+        <td>PDC</td>
+        <td>APOLLO OV</td>
+        <td>Proteomics</td>
+        <td class="description">Mass spectrometry based proteomic and clinical data for ovarian epithelial neoplasms including raw and processed mass spectra, peptide spectral matches, and protein assembly files</td>
+        <td>API</td>
+        <td class="bg-green-100">[Established - Real Data]</td>
+        <td>70/70</td>
+      </tr>
+      <tr>
+        <td>Windber</td>
+        <td>APOLLO 5</td>
+        <td>Clinical Metadata</td>
+        <td class="description">Summary clinical metadata for pan-cancer VA/DoD/NCI participants, including diagnosis, cancer type, and demographics</td>
+        <td>API</td>
+        <td class="bg-orange-100">[Synthetic Data]</td>
+        <td>175/175</td>
+      </tr>
+      <tr>
+        <td>Windber</td>
+        <td>APOLLO 5</td>
+        <td>Clinical Detailed</td>
+        <td class="description">Detailed clinical data for pan-cancer participants, including VMOAT exposure/toxin assessments and associated clinical annotations</td>
+        <td>API</td>
+        <td class="bg-orange-100">[Synthetic Data]</td>
+        <td>58/175</td>
+      </tr>
+      <tr>
+        <td>Windber</td>
+        <td>PROMETHEUS 8A</td>
+        <td>Clinical Metadata</td>
+        <td class="description">Summary clinical metadata for pan-cancer DoD participants, including diagnosis, cancer type, and demographics</td>
+        <td>API</td>
+        <td class="bg-orange-100">[Synthetic Data]</td>
+        <td>56/56</td>
+      </tr>
+      <tr>
+        <td>PNNL</td>
+        <td>PROMETHEUS 8A</td>
+        <td>Proteomics</td>
+        <td class="description">Plasma proteomics from liquid biopsy specimens, including raw and processed mass spectra and protein-group quantitation, covering chemical toxin exposure and metastasis data</td>
+        <td>CBDX<sup>*</sup></td>
+        <td class="bg-orange-100">[Synthetic Data]</td>
+        <td>144/144</td>
+      </tr>
+      <tr>
+        <td>Ellison</td>
+        <td>PROMETHEUS 8A</td>
+        <td>Metabolomics</td>
+        <td class="description">-</td>
+        <td>CBDX*</td>
+        <td class="bg-red-100">[Data Pending]</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>TCIA</td>
+        <td>APOLLO 5</td>
+        <td>Images</td>
+        <td class="description">Multi-modality radiology imaging (DICOM) for pan-cancer VA/DoD/NCI participants</td>
+        <td>API</td>
+        <td class="bg-red-100">[Data Pending]</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>TCIA</td>
+        <td>VA-REPOP</td>
+        <td>Images</td>
+        <td class="description">Longitudinal clinical data, targeted sequencing, and radiology imaging for Veterans in the VA RePOP cohort</td>
+        <td>API</td>
+        <td class="bg-green-100">[Established - Real Data]</td>
+        <td>32/819</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><mark class="bg-green-100">Green color</mark>: connection established with real data</p>
+  <p><mark class="bg-orange-100">Orange color</mark>: connection established with synthetic data</p>
+  <p><mark class="bg-red-100">Red color</mark>: connection not working/connection pending/data pending</p>
+  <p><mark class="bg-red-100">Red color</mark>: No Clinical Data/Imaging Data Received - Connection Pending</p>
+  <p><sup>*</sup>CBDX - Cloud Bucket Data Exchange</p>
+</div>
