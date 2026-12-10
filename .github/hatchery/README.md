@@ -169,6 +169,9 @@ release tag gets a warning in every commons, not just the guarded ones.
 ```sh
 python3 .github/hatchery/release_tags_only.py --all
 python3 .github/hatchery/release_tags_only.py --base origin/master
+
+# after editing release_tags_only.py or is_release_tag(): checks the script's own
+# logic against built-in examples (no repo files, git or network). CI does not run it.
 python3 .github/hatchery/release_tags_only.py --self-test
 
 # also check that the images exist; quay.io works as is, ECR needs a login first
