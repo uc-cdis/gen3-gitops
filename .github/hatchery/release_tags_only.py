@@ -170,7 +170,7 @@ def write_summary(report: Findings, checked: int, skipped: int, files: int, base
         lines.append(f"{verified} image(s) verified to exist in their registry.")
     if skipped:
         lines.append(f"{skipped} existing image(s) that are not release tags were not re-checked. "
-                     "Run this workflow manually (Actions → Run workflow) to list them.")
+                     "Run Hatchery Config Validation manually with scope prod-guard-only to list them.")
     lines.append("")
     if report.items:
         lines += ["| File | Line | Workspace | Problem |", "|---|---|---|---|"]

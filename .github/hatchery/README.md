@@ -3,7 +3,9 @@
 Run by `.github/workflows/hatchery_config_validation.yaml`, independently of
 the integration tests. It is an **advisory** check: it is not required for
 merging, and problems do not fail the run. A red run means the checker
-itself broke.
+itself broke. The one exception is the production release-tag guard
+(`prod-release-tags`, see below), which is a gate and fails the run when a
+production commons runs an image that is not a release tag or does not exist.
 
 **When it runs.** GitHub path filters cannot look inside files, so the
 workflow starts on any PR touching a `values/*.yaml` file. It then compares
@@ -12,7 +14,9 @@ seconds if none changed. Only workspace containers whose boot-relevant fields
 (image, command, args, env, uid/gid, probe, hooks, volume locations) changed
 are booted. Changes to the validator itself do not trigger it. Running the
 workflow by hand (Actions → Run workflow) checks every config; that is the
-only way to get a full run.
+only way to get a full run. A full run smoke-tests every container in every
+commons. The **scope** input chooses: `all-commons` (the default) or
+`prod-guard-only`, which runs just the production guard.
 
 **Where results show up.**
 
@@ -25,7 +29,8 @@ only way to get a full run.
   the container log when it failed to boot.
 
 To make problems fail the run (e.g. before making it a required check), set
-`ADVISORY: "false"` at the top of the workflow.
+`ADVISORY: "false"` at the top of the workflow. That does not affect the
+production guard, which always fails on a violation.
 
 ## What is checked
 
@@ -64,10 +69,13 @@ Notebooks are not executed: most need data access or credentials.
 
 ## Production release-tag guard
 
-Separate from the advisory validation above, and a gate rather than advice:
-`release_tags_only.py`, run by `.github/workflows/prod_image_guard.yaml`,
-fails when a **production** commons runs a workspace image that is not pinned
-to a release. Guarded commons (the `GUARDED` list in the script): MC2DP
+A job of the same workflow, but a gate rather than advice: `release_tags_only.py`,
+run by the `prod-release-tags` job ("Prod images: release tags only") in
+`.github/workflows/hatchery_config_validation.yaml`, fails the run when a
+**production** commons runs a workspace image that is not pinned to a release.
+It runs on its own, in parallel with the advisory jobs, and reports through
+inline annotations and its job summary rather than the PR comment. Guarded
+commons (the `GUARDED` list in the script): MC2DP
 (`pdp-commons/mc2dp.data-commons.org`) and VPODC
 (`vadcprod/vpodc.data-commons.org`). Preprod and dev commons are not guarded;
 that is where branch images get tested.
@@ -129,26 +137,31 @@ Whether a violation stops a merge is decided by three separate things:
      image, or changing an image to another non-release tag, does fail. (Images
      are matched by string, so reusing an existing image in a second container
      is not re-flagged.)
-   - *Run manually* (Actions → Prod Hatchery Image Guard → Run workflow, which
-     is `--all`) every image is checked, existing ones included. This is how to
-     list what still has to be moved to a release tag, and to re-run after
-     fixing it. It fails today on `genomics-feat_custom-vpodc` until that image
-     is replaced with a release tag.
+   - *Run manually* (Actions → Hatchery Config Validation → Run workflow with
+     **scope** set to `prod-guard-only`, which is `--all`; or `gh workflow run
+     hatchery_config_validation.yaml --ref <branch> -f scope=prod-guard-only`)
+     every image is checked, existing ones included. This is how to list what
+     still has to be moved to a release tag, and to re-run after fixing it. With
+     the default scope, `all-commons`, a manual run also validates and
+     smoke-tests every container in every commons, which takes far longer.
 3. **A failing check only blocks the merge if it is a required status check.**
    That is a branch protection or ruleset setting on GitHub, not code in this
    repo, and it is not set. So a failure is a red check, not a merge block.
 
-To make it block, a repo admin adds the check named **Release tags only** as a
-required status check for `master` (Settings → Branches, or Settings → Rules →
-Rulesets). Nothing has to be fixed first: because of (2), the existing image
-does not fail PRs. Only manual runs stay red until it is replaced.
+To make it block, a repo admin adds the check named **Prod images: release tags
+only** as a required status check for `master` (Settings → Branches, or Settings
+→ Rules → Rulesets). Nothing has to be fixed first: because of (2), an existing
+non-release image does not fail PRs. Only manual runs stay red until it is
+replaced.
 
-The workflow deliberately has no `paths` filter. GitHub leaves the checks of a
-workflow that was skipped by path filtering in a "Pending" state, and a pull
-request that requires a Pending check cannot merge (it shows "Waiting for status
-to be reported"). With no filter the job always reports, and it takes seconds
-when no guarded file changed, so it is safe to require. If it is made required,
-do not add `paths:` to `prod_image_guard.yaml`.
+One thing does have to change first. `hatchery_config_validation.yaml` has a
+`paths: '**/values/*.yaml'` filter, and GitHub leaves the checks of a workflow
+that was skipped by path filtering in a "Pending" state; a pull request that
+requires a Pending check cannot merge (it shows "Waiting for status to be
+reported"). So **do not require the job while the filter is there.** To make it
+requirable, remove `paths:` from the workflow: `validate` already stops after a
+few seconds when no hatchery config changed, and only changed containers are
+smoke-tested, so the cost is a short job on every PR.
 
 The advisory check shares the same rule: any workspace image that is not a
 release tag gets a warning in every commons, not just the guarded ones.
