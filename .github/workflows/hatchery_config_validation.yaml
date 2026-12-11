@@ -1,9 +1,10 @@
 name: Hatchery Config Validation
 
-# Advisory checks for hatchery workspace configs, separate from the
-# integration tests. Not a required check: problems are reported as inline
-# annotations and one PR comment, and only fail the run when ADVISORY is
-# "false". A red run means the checker itself broke.
+# Checks for hatchery workspace configs, separate from the integration tests.
+# Not a required check. Everything except prod-release-tags is advisory:
+# problems are reported as inline annotations and one PR comment, and only fail
+# the run when ADVISORY is "false". For those jobs a red run means the checker
+# itself broke.
 #
 #   validate            static checks + hatchery's own config loader, on every
 #                       values file whose hatchery config changed
@@ -11,12 +12,32 @@ name: Hatchery Config Validation
 #                       checks its Jupyter flags against the Jupyter in the
 #                       image, waits for the ready-probe and validates the
 #                       notebooks in the image
-#   report              combines the results into the PR comment
+#   prod-release-tags   a gate, not advice: production commons (MC2DP, VPODC)
+#                       must run workspace images pinned to a release tag that
+#                       exists in its registry. It fails the run on a violation
+#                       (ADVISORY does not apply) and reports through annotations
+#                       and its job summary, not the PR comment.
+#   report              combines the results of the advisory jobs into the PR
+#                       comment
 #
 # Only hatchery config changes are checked. GitHub path filters cannot look
 # inside files, so this starts for any values file change; validate stops
 # after a few seconds when the hatchery section itself did not change, and
 # only containers the PR changed are booted. See .github/hatchery/README.md.
+#
+# Running the workflow by hand asks for a "scope":
+#   all-commons      (default) validate every config and smoke-test every
+#                    container in every commons, plus prod-release-tags. Slow:
+#                    it boots every workspace image.
+#   prod-guard-only  only prod-release-tags (seconds).
+# validate, jupyter-smoke-test and report are skipped only for a manual run that
+# chose prod-guard-only. Their conditions test the event first because `inputs`
+# is empty on pull requests.
+#
+# Because of the `paths` filter, prod-release-tags cannot be made a required
+# check as things stand: a workflow skipped by path filtering leaves its checks
+# Pending, which blocks a PR that requires them. To require it, drop `paths:`
+# first; validate already exits in seconds when no hatchery config changed.
 
 on:
   pull_request:
@@ -27,9 +48,17 @@ on:
       hatchery_ref:
         description: uc-cdis/hatchery ref whose config types are used for validation
         default: master
+      scope:
+        description: 'What to run. all-commons: validate every config and smoke-test every container in every commons (slow, boots every workspace image), plus the production guard. prod-guard-only: just the production release-tag guard (seconds).'
+        type: choice
+        options:
+          - all-commons
+          - prod-guard-only
+        default: all-commons
 
 env:
   # Set to "false" to make problems fail the run (e.g. before making it required).
+  # Applies to validate, jupyter-smoke-test and report; prod-release-tags always fails on a violation.
   ADVISORY: "true"
 
 permissions:
@@ -42,6 +71,7 @@ concurrency:
 jobs:
   validate:
     name: Validate hatchery configs
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.scope != 'prod-guard-only' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -103,7 +133,7 @@ jobs:
   jupyter-smoke-test:
     name: 'Jupyter: ${{ matrix.label }}'
     needs: validate
-    if: ${{ !cancelled() && needs.validate.outputs.has_containers == 'true' }}
+    if: ${{ !cancelled() && (github.event_name != 'workflow_dispatch' || inputs.scope != 'prod-guard-only') && needs.validate.outputs.has_containers == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -153,10 +183,71 @@ jobs:
           path: smoke/
           if-no-files-found: ignore
 
+  # Production commons (MC2DP, VPODC) must run hatchery workspace images pinned to
+  # a release tag, never a branch build such as master or feat_*, and the image
+  # must exist in its registry. See .github/hatchery/release_tags_only.py for the
+  # rules and the guarded commons.
+  #
+  # Pull requests: checks only the images the PR adds or changes.
+  # Manual run: checks every image, existing ones included. Use it to list images
+  # that still need moving to a release tag, and to re-run after fixing them.
+  #
+  # Existence is checked with `docker manifest inspect` (no layers downloaded).
+  # Private ECR images can only be looked up with credentials: set the repository
+  # variable HATCHERY_ECR_ROLE_ARN (the same one the Jupyter smoke test uses) to a
+  # GitHub-OIDC role that can pull from ECR. Without it ECR images are reported as
+  # "cannot verify" and the job fails, on purpose: a quiet skip is how a
+  # nonexistent tag got through.
+  #
+  # Runs on its own, without `needs`, and keeps its own AWS credentials out of
+  # `validate`, which executes the PR's Go loader code.
+  prod-release-tags:
+    name: 'Prod images: release tags only'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write # only used to log in to ECR when HATCHERY_ECR_ROLE_ARN is set
+    env:
+      ECR_ROLE: ${{ vars.HATCHERY_ECR_ROLE_ARN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Configure AWS credentials for private ECR images
+        if: env.ECR_ROLE != ''
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ env.ECR_ROLE }}
+          aws-region: us-east-1
+
+      - name: Log in to ECR
+        if: env.ECR_ROLE != ''
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Check production workspace images
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            mode=(--base "origin/$BASE_REF")
+          else
+            mode=(--all)
+          fi
+          python3 .github/hatchery/release_tags_only.py "${mode[@]}" --check-registry
+
   report:
     name: Report
     needs: [validate, jupyter-smoke-test]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && (github.event_name != 'workflow_dispatch' || inputs.scope != 'prod-guard-only') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

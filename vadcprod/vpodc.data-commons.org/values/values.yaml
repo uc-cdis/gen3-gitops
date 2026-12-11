@@ -373,7 +373,7 @@ hatchery:
             "gpu": true,
             "memory-limit": "16Gi",
             "name": "Custom GPU (4CPU/16GB RAM, GPU)",
-            "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/jupyter-notebook:genomics-feat_custom-vpodc",
+            "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/jupyter-notebook@sha256:b58e6853e908889a3aadeeaef9fa4442a602c7066eacb8ad80aa299887af751c",
             "pull_policy": "Always",
             "env": {
               "FRAME_ANCESTORS": "https://vpodc.data-commons.org",
