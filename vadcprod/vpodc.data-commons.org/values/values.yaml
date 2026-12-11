@@ -11,7 +11,7 @@ arborist:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/arborist
-    tag: "2026.09"
+    tag: "2026.11"
 audit:
   externalSecrets:
     auditG3auto: vadcprod-audit-g3auto
@@ -19,7 +19,7 @@ audit:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::663707118480:role/vadcprod--vadcprod-helm--audit-sqs-receiver
   image:
-    tag: "2025.12"
+    tag: "2026.11"
 aws-sigv4-proxy:
   enabled: true
   esEndpoint: vpc-vadcprod-gen3-metadata-2-vqrbyt4omluv7b2uqw5idjdwua.us-east-1.es.amazonaws.com
@@ -55,7 +55,7 @@ dashboard:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/gen3-statics
-    tag: "2026.09"
+    tag: "2026.11"
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::663707118480:role/vadcprod--vadcprod-helm--dashboard-access
@@ -163,9 +163,9 @@ etl:
                 fn: set
   image:
     tube:
-      tag: "2026.06"
+      tag: "2026.11"
     spark:
-      tag: "2026.06"
+      tag: "2026.11"
 fence:
   usersync:
     usersync: true
@@ -197,7 +197,7 @@ frontend-framework:
   enabled: true
   image:
     repository: quay.io/cdis/vpodc-data-commons
-    tag: "0.32"
+    tag: "0.33"
 global:
   pdb: true
   aws:
@@ -212,7 +212,7 @@ global:
       enabled: true
       wafAclArn: arn:aws:wafv2:us-east-1:663707118480:regional/webacl/vadcprod-waf/144cec8b-dab0-4bec-809f-79b787add403
   dev: false
-  dictionaryUrl: https://s3.amazonaws.com/dictionary-artifacts/vadictionary/0.6.2/schema.json
+  dictionaryUrl: https://s3.amazonaws.com/dictionary-artifacts/vadictionary/0.7.0/schema.json
   dispatcherJobNum: "10"
   environment: vadcprod
   frontendRoot: gen3ff
@@ -244,7 +244,7 @@ guppy:
   esEndpoint: http://elasticsearch:9200
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/guppy
-    tag: "2026.06"
+    tag: "2026.11"
   indices:
     - index: etl_mickey
       type: patients
@@ -306,7 +306,7 @@ hatchery:
         "sidecar": {
           "cpu-limit": "1.0",
           "memory-limit": "256Mi",
-          "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/ecs-ws-sidecar:2026.07",
+          "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/ecs-ws-sidecar:2026.11",
           "env": {
             "NAMESPACE": "default",
             "HOSTNAME": "vpodc.data-commons.org"
@@ -506,10 +506,6 @@ hatchery:
               "FRAME_ANCESTORS": "https://vpodc.data-commons.org",
               "PATH": "/opt/conda/bin:/home/jovyan/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
             },
-            "squashfs_mount": {
-              "enabled": false,
-              "source_sqsh": "/image/apps-2026-09-08.sqsh"
-            },
             "command": [
               "start-notebook.sh"
             ],
@@ -553,14 +549,14 @@ indexd:
     serviceCreds: vadcprod-indexd-service-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/indexd
-    tag: "2026.09"
+    tag: "2026.11"
 manifestservice:
   enabled: true
   externalSecrets:
     manifestserviceG3auto: vadcprod-manifestservice-g3auto
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/manifestservice
-    tag: "2026.09"
+    tag: "2026.11"
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::663707118480:role/vadcprod--vadcprod-helm--manifest-service-sa
@@ -575,9 +571,10 @@ metadata:
   esEndpoint: http://elasticsearch:9200
   externalSecrets:
     metadataG3auto: vadcprod-metadata-g3auto
+  forceAuthzCheckForMetadataQueries: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/metadata-service
-    tag: "2026.09"
+    tag: "2026.11"
 ohdsi-atlas:
   enabled: true
   image:
@@ -602,7 +599,7 @@ peregrine:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/peregrine
-    tag: "2026.09"
+    tag: "2026.11"
 mutatingWebhook:
   enabled: false
 revproxy:
@@ -631,24 +628,7 @@ sheepdog:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sheepdog
-    tag: "2026.06"
-sower:
-  enabled: true
-  externalSecrets:
-    pelicanserviceG3auto: vadcprod-pelicanservice-g3auto
-    createK8sSowerJobsSecret: false
-  image:
-    repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sower
-    tag: "2025.12"
-  sowerConfig: []
-ssjdispatcher:
-  enabled: true
-  externalSecrets:
-    credsFile: vadcprod-ssjdispatcher-creds
-  image:
-    repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/ssjdispatcher
-    tag: "2025.12"
-  indexing: quay.io/cdis/indexs3client:2025.12
+    tag: "2026.11"
 wts:
   replicaCount: 4
   autoscaling:
@@ -663,7 +643,7 @@ wts:
     wtsOidcClient: vadcprod-wts-client-secret
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/workspace-token-service
-    tag: "2026.09"
+    tag: "2026.11"
 
 workspace-proxy:
   enabled: true
@@ -679,8 +659,22 @@ workspace-proxy:
 
   image:
     repository: quay.io/cdis/multihead-workspace-proxy
-    tag: 0.0.5
+    tag: 0.0.6
     pullPolicy: Always
+
+  # JupyterLab plugins disabled in every /lab and /doc page served to a browser (UI only).
+  # blockedPathPrefixes covers the matching server routes: /nbconvert is notebook export,
+  # /directories is the jupyter-archive download. Charts and images without support for
+  # these values ignore them.
+  disabledExtensions:
+    - "@jupyterlab/docmanager-extension:download"
+    - "@jupyterlab/filebrowser-extension:download"
+    - "@jupyterlab/notebook-extension:export"
+    - "@jupyterlab/workspaces-extension"
+    - "@hadim/jupyter-archive"
+  blockedPathPrefixes:
+    - "/nbconvert"
+    - "/directories"
 
   listenAddr: ":8080"
   jegKernelSpecPolicy: |

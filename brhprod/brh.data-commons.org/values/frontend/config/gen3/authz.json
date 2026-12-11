@@ -6,7 +6,8 @@
         "resource": "/workspace",
         "service": "jupyterhub",
         "method": "access"
-      }]
+      }],
+      "redirect403": "/WorkspaceRequestAccess"
     },
     "/Workspaces": {
       "loginRequired": true,
