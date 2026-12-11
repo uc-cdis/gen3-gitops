@@ -87,7 +87,27 @@ karpenter-crds:
    fastImagePull:
       enabled: true
       iops: 3000
-      throughput: 600  
+      throughput: 600
+      throughput: 600
+  # TEST gen3-helm PR #762 (nvme-cache NodePool).
+  nvmeCache:
+    enabled: true
+    limits:
+      cpu: "16"
+      memory: 64Gi
+    requirements:
+      - key: karpenter.k8s.aws/instance-local-nvme
+        operator: Gt
+        values: ["0"]
+      - key: node.kubernetes.io/instance-type
+        operator: In
+        values: ["m6id.xlarge", "m6id.2xlarge"]
+      - key: karpenter.sh/capacity-type
+        operator: In
+        values: ["on-demand"]
+      - key: kubernetes.io/arch
+        operator: In
+        values: ["amd64"]
   jupyter:
    fastImagePull:
       enabled: true
