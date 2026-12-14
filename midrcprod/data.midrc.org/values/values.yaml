@@ -529,7 +529,7 @@ fence:
     fenceJwtKeys: midrcprod-fence-jwt
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
-    tag: '2026.11'
+    tag: '2026.12'
   metricsEnabled: true
   serviceAccount:
     annotations:
