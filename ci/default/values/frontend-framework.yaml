@@ -1,6 +1,6 @@
 frontend-framework:
   enabled: true
   image:
+    repository: quay.io/cdis/commons-frontend-app
     pullPolicy: Always
-    repository: quay.io/cdis/vpodc-data-commons
-    tag: "0.33"
+    tag: "chore_update_workspaces_for_ci_test"

@@ -68,12 +68,12 @@ hatchery:
               "source_sqsh": "/image/apps-2026-11-19.sqsh"
             },
             "env": {
-              "FRAME_ANCESTORS": "https://qa-brh.planx-pla.net",
+              "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net",
               "LMOD_SYSTEM_DEFAULT_MODULES": "py-numpy:py-pandas:py-matplotlib:py-scikit-learn:py-heal-sdk:py-gen3"
             },
             "args": [
               "--ServerApp.disable_check_xsrf=True",
-              "--ServerApp.allow_origin='https://qa-brh.planx-pla.net'",
+              "--ServerApp.allow_origin='https://gen3-gitops-pr-2520.ci.planx-pla.net'",
               "--ServerApp.base_url=/lw-workspace/proxy/",
               "--LabApp.default_url=/lab/tree/brh-welcome-wsl.ipynb",
               "--ServerApp.password=''",
@@ -107,12 +107,12 @@ hatchery:
               "source_sqsh": "/image/apps-2026-11-19.sqsh"
             },
             "env": {
-              "FRAME_ANCESTORS": "https://qa-brh.planx-pla.net",
+              "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net",
               "LMOD_SYSTEM_DEFAULT_MODULES": "py-numpy:py-pandas:py-matplotlib:py-scikit-learn:py-heal-sdk:py-gen3"
             },
             "args": [
               "--ServerApp.disable_check_xsrf=True",
-              "--ServerApp.allow_origin='https://qa-brh.planx-pla.net'",
+              "--ServerApp.allow_origin='https://gen3-gitops-pr-2520.ci.planx-pla.net'",
               "--ServerApp.base_url=/lw-workspace/proxy/",
               "--LabApp.default_url=/lab/tree/brh-welcome-wsl.ipynb",
               "--ServerApp.password=''",
@@ -146,11 +146,11 @@ hatchery:
             "name": "(Tutorials) Example Analysis Jupyter Lab Notebooks",
             "image": "quay.io/cdis/brh-notebooks:combined_demos__e68977edfc602f20cb913f85fe65acc39968b508",
             "env": {
-              "FRAME_ANCESTORS": "https://qa-brh.planx-pla.net"
+              "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net"
             },
             "args": [
               "--ServerApp.disable_check_xsrf=True",
-              "--ServerApp.allow_origin='https://qa-brh.planx-pla.net'",
+              "--ServerApp.allow_origin='https://gen3-gitops-pr-2520.ci.planx-pla.net'",
               "--JupyterNotebookApp.base_url=/lw-workspace/proxy/",
               "--JupyterNotebookApp.default_url=/lab",
               "--JupyterNotebookApp.password=''",
@@ -181,7 +181,7 @@ hatchery:
             "name": "(Beta) Nextflow with CPU instances",
             "image": "quay.io/cdis/jupyter-notebook:nextflow-1.3.1",
             "env": {
-              "FRAME_ANCESTORS": "https://qa-brh.planx-pla.net"
+              "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net"
             },
             "args": [
               "--NotebookApp.base_url=/lw-workspace/proxy/",
@@ -236,7 +236,7 @@ hatchery:
             "name": "(Beta) Nextflow with GPU instances",
             "image": "quay.io/cdis/jupyter-notebook:nextflow-1.3.1",
             "env": {
-              "FRAME_ANCESTORS": "https://qa-brh.planx-pla.net"
+              "FRAME_ANCESTORS": "https://gen3-gitops-pr-2520.ci.planx-pla.net"
             },
             "args": [
               "--NotebookApp.base_url=/lw-workspace/proxy/",
