@@ -18,6 +18,10 @@ global:
       roleArn: arn:aws:iam::707767160287:role/devplanetv2-external-secrets-sa
     sower_role: sower-jobs-role
   clusterName: devplanetv2
+  crossplane:
+    enabled: true
+    oidcProviderUrl: "oidc.eks.us-east-1.amazonaws.com/id/F057519C0E32B7DE2580904C4007BB21"
+    accountId: "707767160287"
   environment: devplanetv2
   externalSecrets:
     deploy: true
