@@ -1,5 +1,10 @@
 hatchery:
   replicaCount: 2
+  serviceAccount:
+    create: true
+    annotations:
+      eks.amazonaws.com/role-arn: arn:aws:iam::707767160287:role/devplanetv2--qa-vpodc-helm--hatchery-sa
+    name: "hatchery-service-account"
   reaper:
     enabled: false
   image:
