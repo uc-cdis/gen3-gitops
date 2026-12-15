@@ -17,7 +17,6 @@ hatchery:
           "enabled": true
         },
         "pay-models-dynamodb-table": "ci-workspaces-table",
-        "auto-select-single-paymodel": true,
         "pricing": {
           "cpu": 0.04048,
           "memory": 0.004445
