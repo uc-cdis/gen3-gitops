@@ -1,0 +1,68 @@
+{
+  "tools": [
+    {"title": "Train classic logistic regression models over clinical data from TCGA",
+      "type": "notebook",
+      "icon": "/images/apps/icons/jupyter.png",
+      "image": "/images/apps/lr_TCGA.png",
+      "description": "5 year cancer survival predictions were performed by obtaining TCGA clinical data from GDC portal and training logistic regression models. Input data includes both demographics and cancer type and models were evaluated via AUC.",
+      "loginRequired": false,
+      "href": "/staticNotebook/logistical_regression_TCGA.html",
+      "btnText": "Show Analysis"
+    },
+    {"title": "Metastasis free survival prediction using transcriptomics and proteomics data from the APOLLO-LUAD study",
+      "type": "notebook",
+      "icon": "/images/apps/icons/jupyter.png",
+      "image": "/images/apps/apollo_luad.png",
+      "description": "Based on multimodal cancer modeling described here https://arxiv.org/abs/2505.07683 this analysis fits a CoxPH model on zero-shot embeddings extracted from survival protein and survival RNA expression.",
+      "loginRequired": false,
+      "href": "/staticNotebook/protein_rna_embeddings_api.mc2dp.html",
+      "btnText": "Show Analysis"
+    },
+    {"title": "Multimodal Cancer Modeling in the Age of Foundation Model Embeddings",
+      "type": "notebook",
+      "icon": "/images/apps/icons/jupyter.png",
+      "image": "/images/apps/mm-cancer-demo.png",
+      "description": "Investigate the ability to train classical machine learning models over multimodal, zero-shot FM embeddings of cancer data. https://arxiv.org/abs/2505.07683",
+      "loginRequired": false,
+      "href": "/staticNotebook/mm-cancer-mc2dp.html",
+      "btnText": "Show Analysis"
+    },
+    {"title": "Cross-Commons Radiogenomic Integration Notebook",
+      "type": "notebook",
+      "icon": "/images/apps/icons/jupyter.png",
+      "image": "/images/apps/tcia_thumbnail.png",
+      "description": "Utilizing cross-commons data from TCIA and VPODC, demonstrate a complete research loop (discover → merge → preview) that can be adapted for any multi-source cohorts in MC2DP.",
+      "loginRequired": false,
+      "href": "/staticNotebook/TCIA_notebook.html",
+      "btnText": "Show Analysis"
+    },
+    {"title": "Metabolomics Analysis using Data from Metabolomics Workbench",
+      "type": "notebook",
+      "icon": "/images/apps/icons/jupyter.png",
+      "image": "/images/apps/metabolomics.png",
+      "description": "This notebook demonstrates a real-world data integration pipeline involving the Murtha Cancer Center Data Platform and external public resources like the Metabolomics Workbench",
+      "loginRequired": false,
+      "href": "/staticNotebook/metabolomics_notebook.html",
+      "btnText": "Show Analysis"
+    },
+    {"title": "VPODC Cohort File Selection & Download Guide",
+      "type": "notebook",
+      "icon": "/images/apps/icons/jupyter.png",
+      "image": "/images/apps/vpodc-logo.png",
+      "description": "This notebook provides a step-by-step walkthrough for: Selecting a VPODC cohort from Gen3, listing associated VCF object IDs and downloading files using the gen3-client",
+      "loginRequired": false,
+      "href": "/staticNotebook/VPODC_data_download_guide.html",
+      "btnText": "Show Analysis"
+    },
+    {
+      "title": "Proteome Data Commons (PDC) Clustergram",
+      "type": "notebook",
+      "icon": "/images/apps/icons/jupyter.png",
+      "image": "/images/apps/PDC_clustergram.png",
+      "description": "Use the Proteome Data Commons (PDC) API to retreive protein relative expression data for a CPTAC study. The PDC uses values produced by the Common Data Analysis Pipeline (CDAP). The results are intended to help identify clusters of samples (tumors) displaying similar patterns of protein expression.",
+      "loginRequired": false,
+      "href": "/staticNotebook/PDC_clustergram.html",
+      "btnText": "Show Analysis"
+    }
+  ]
+}
