@@ -28,7 +28,7 @@ global:
   hostname: vpodc-preprod.data-commons.org
   atlasUrl: https://atlas.vpodc-preprod.data-commons.org
   revproxyArn: arn:aws:acm:us-east-1:662843554732:certificate/056abcf2-3252-44c6-9a84-91d42ce65087
-  dictionaryUrl: https://s3.amazonaws.com/dictionary-artifacts/vadictionary/0.6.2/schema.json
+  dictionaryUrl: https://s3.amazonaws.com/dictionary-artifacts/vadictionary/1.0.0/schema.json
   portalApp: gitops
   publicDataSets: false
   tierAccessLevel: private
@@ -126,15 +126,15 @@ guppy:
     minReplicas: 1
     targetCPUUtilizationPercentage: 40
   # tube names the alias <first segment of mapping name>_array-config, so etl_mickey_case/_file -> etl_array-config
-  configIndex: etl_array-config
+  configIndex: preprodvpodc_array-config
   esEndpoint: http://elasticsearch:9200
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/guppy
     tag: '0.25.0'
   indices:
-  - index: etl_mickey_case
+  - index: preprodvpodc_case
     type: case
-  - index: etl_mickey_file
+  - index: preprodvpodc_file
     type: file
   # prod-pipeline indices not built in this ES domain yet; add back once they exist:
   # etl_mickey (patients), omop_etl_index_cohort{b_20251119,a_20260311,f_20260408}, vpodc_patients
@@ -542,7 +542,7 @@ etl:
       tag: '2026.11'
   etlMapping:
     mappings:
-      - name: etl_mickey_case
+      - name: preprodvpodc_case
         doc_type: case
         type: aggregator
         root: case
@@ -611,7 +611,7 @@ etl:
             props:
               - name: Gene
               - name: Mutation
-      - name: etl_mickey_file
+      - name: preprodvpodc_file
         doc_type: file
         type: collector
         root: None
