@@ -707,7 +707,7 @@ wts:
     wtsOidcClient: brhstaging-wts-client-secret
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/workspace-token-service
-    tag: '2026.10'
+    tag: chore_httpx2 #'2026.10'
 
 workspace-proxy:
   enabled: true
