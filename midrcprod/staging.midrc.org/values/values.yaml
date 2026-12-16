@@ -621,8 +621,8 @@ hatchery:
           "image": "quay.io/cdis/ecs-ws-sidecar:2026.12",
           "env": {
             "NAMESPACE": "default",
-            "GEN3_ENDPOINT": "data.midrc.org",
-            "HOSTNAME": "data.midrc.org"
+            "GEN3_ENDPOINT": "staging.midrc.org",
+            "HOSTNAME": "staging.midrc.org"
           },
           "args": [],
           "command": [
