@@ -58,18 +58,14 @@ fence:
     fenceJwtKeys: brhstaging-fence-jwt
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
-    tag: '15.0.2'
+    tag: '16.2.0'
   FENCE_CONFIG_PUBLIC:
     DEBUG: true
     DPOP_ENABLED: true
      # Task token types that can be requested by users.
     ALLOWED_TASK_TOKEN_TYPES: ['WORKFLOW']
-    # The number of seconds after a task access token is issued until it expires.
-    # This max is applied even if the requesting user has access to request a
-    # longer-lived token in Arborist. This is configured per task token type,
-    # and falls back to MAX_ACCESS_TOKEN_TTL.
     MAX_TASK_TOKEN_TTL:
-      WORKFLOW: 172800
+      WORKFLOW: 259200  # 3 days
 fluentd:
   enabled: true
   image:
