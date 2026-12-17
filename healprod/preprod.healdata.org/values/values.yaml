@@ -69,7 +69,7 @@ fence:
     fenceJwtKeys: healpreprod-fence-jwt
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
-    tag: '2026.12'
+    tag: '16.1.0'
   FENCE_CONFIG_PUBLIC:
     S3_BUCKETS:
       healprod-healpreprod-205252583234-upload:
@@ -330,7 +330,7 @@ heal-cronjobs:
       schedule: 0 9,16 * * *
       image:
         repository: quay.io/cdis/awshelper
-        tag: feat_heal-cronjobs
+        tag: master
       vars:
         ES_URL: http://elasticsearch:9200
         INDEX_NAME: healpreprod-commons-index
@@ -1407,12 +1407,12 @@ portal:
     gen3Bundle: heal
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/data-portal
-    tag: '2026.12'
+    tag: '5.43.2'
 requestor:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/requestor
-    tag: '2026.12'
+    tag: '1.10.0'
 revproxy:
   replicaCount: 2
   autoscaling:
