@@ -58,14 +58,14 @@ fence:
     fenceJwtKeys: brhstaging-fence-jwt
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
-    tag: '2026.12'
+    tag: '16.2.0'
   FENCE_CONFIG_PUBLIC:
     DEBUG: true
     DPOP_ENABLED: true
-    ALLOWED_TASK_TOKEN_TYPES:
-      - WORKFLOW
+     # Task token types that can be requested by users.
+    ALLOWED_TASK_TOKEN_TYPES: ['WORKFLOW']
     MAX_TASK_TOKEN_TTL:
-      WORKFLOW: 172800
+      WORKFLOW: 259200  # 3 days
 fluentd:
   enabled: true
   image:
@@ -222,7 +222,7 @@ hatchery:
   jupyterNamespace: jupyter-pods-brhstaging
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/hatchery
-    tag: '2026.12'
+    tag: 'feat_update-to-aws-sdk-go-v2'
   vpcId: brhprod
   hatchery:
     json: |-
