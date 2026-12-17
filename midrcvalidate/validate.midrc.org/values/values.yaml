@@ -469,16 +469,16 @@ fence:
     fenceJwtKeys: midrcvalidate-fence-jwt
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
-    tag: '2026.12'
+    tag: '16.1.0'
   usersync:
     usersync: true
     userYamlS3Path: s3://cdis-gen3-users/midrcvalidate/user.yaml
   FENCE_CONFIG_PUBLIC:
     LOGIN_OPTIONS:
-      - name: InCommon Login
-        idp: fence
-        fence_idp: shibboleth
-        shib_idps:
+      - name: Federated Login
+        idp: cilogon
+        email_field: email
+        upstream_idps:
           - https://auth.nih.gov/IDP
           - urn:mace:incommon:uchicago.edu
           - https://shibboleth.umich.edu/idp/shibboleth

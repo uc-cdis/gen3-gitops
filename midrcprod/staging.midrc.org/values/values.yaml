@@ -533,6 +533,14 @@ fence:
   usersync:
     usersync: true
     userYamlS3Path: s3://cdis-gen3-users/midrcstaging/user.yaml
+  FENCE_CONFIG_PUBLIC:
+    LOGIN_OPTIONS:
+      - name: Federated Login
+        idp: cilogon
+        email_field: email
+      - name: ORCID Login
+        idp: fence
+        fence_idp: orcid
 fluentd:
   enabled: true
   image:
