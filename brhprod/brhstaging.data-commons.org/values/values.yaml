@@ -13,14 +13,14 @@ arborist:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/arborist
-    tag: '4.2.0'
+    tag: '2026.12'
 audit:
   enabled: true
   externalSecrets:
     auditG3auto: brhstaging-audit-g3auto
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/audit-service
-    tag: '2026.10'
+    tag: '2026.12'
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::885078588865:role/brhprod--brhstaging-helm--audit-sqs-receiver
@@ -34,7 +34,7 @@ dashboard:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/gen3-statics
-    tag: '2026.10'
+    tag: '2026.12'
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::885078588865:role/brhprod--brhstaging-helm--dashboard-access
@@ -58,16 +58,12 @@ fence:
     fenceJwtKeys: brhstaging-fence-jwt
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
-    tag: '15.0.2'
+    tag: '2026.12'
   FENCE_CONFIG_PUBLIC:
     DEBUG: true
     DPOP_ENABLED: true
-     # Task token types that can be requested by users.
-    ALLOWED_TASK_TOKEN_TYPES: ['WORKFLOW']
-    # The number of seconds after a task access token is issued until it expires.
-    # This max is applied even if the requesting user has access to request a
-    # longer-lived token in Arborist. This is configured per task token type,
-    # and falls back to MAX_ACCESS_TOKEN_TTL.
+    ALLOWED_TASK_TOKEN_TYPES:
+      - WORKFLOW
     MAX_TASK_TOKEN_TTL:
       WORKFLOW: 172800
 fluentd:
@@ -76,12 +72,10 @@ fluentd:
     repository: fluent/fluentd-kubernetes-daemonset
     tag: v1.15.3-debian-cloudwatch-1.0
 frontend-framework:
-  # -- (bool) Whether to deploy the frontend-framework subchart.
   enabled: true
-  # -- (map) Docker image information.
   image:
     repository: quay.io/cdis/commons-frontend-app
-    tag: "v0.13.7"
+    tag: v0.13.7
   customConfig:
     enabled: true
     repo: https://github.com/uc-cdis/gen3-gitops.git
@@ -102,7 +96,7 @@ gen3-workflow:
     minReplicas: 2
     maxReplicas: 4
   image:
-    tag: 1.3.0
+    tag: '2026.12'
   resources:
     limits:
       cpu: 2
@@ -122,27 +116,27 @@ gen3-workflow:
       - brhprod_EKS_nodepool_jupyter_sg
     DPOP_REQUIRED: true
     TASK_IMAGE_WHITELIST:
-      - "public.ecr.aws/u5x5h6w3/nextflow-approved/public:*"
-      - "654654631253.dkr.ecr.us-east-1.amazonaws.com/nextflow-approved/{username}:*"
-      - "quay.io/nextflow/bash:*"
-      - "quay.io/curl/curl:latest"
-      - "quay.io/cdis/nginx:*"
-      - "quay.io/cdis/amazonlinux-base:3.13-pythonnginx"
-      - "python:3.9*"
-      - "pytorch/pytorch:latest" # nf-canary TEST_GPU
-      - "quay.io/cdis/gen3-workflow:integration_tests_dicom_image" # CI test_multiple_executors_and_pv_features
-      - "public.ecr.aws/docker/library/alpine:latest" # CI test_multiple_executors_and_pv_features
-      - "quay.io/ncigdc/samtools:1.9"
-      - "quay.io/ncigdc/star2:2.7.5c"
-      - "quay.io/ncigdc/bio-alpine"
-      - "quay.io/ncigdc/picard:2.26.10"
-      - "quay.io/ncigdc/gdc-vendorfail:1.1.0"
-      - "quay.io/ncigdc/trimmomatic:0.38"
-      - "quay.io/ncigdc/fastqc:0.11.7-e7d5a43"
-      - "quay.io/cdis/cadc-plp:*"
-      - "docker.io/sairamkova/tes-flow:*"
-      - "quay.io/cdis/containers:*"
-      - "docker.io/wangfan860/tes-gdc-maf:*"
+      - public.ecr.aws/u5x5h6w3/nextflow-approved/public:*
+      - 654654631253.dkr.ecr.us-east-1.amazonaws.com/nextflow-approved/{username}:*
+      - quay.io/nextflow/bash:*
+      - quay.io/curl/curl:latest
+      - quay.io/cdis/nginx:*
+      - quay.io/cdis/amazonlinux-base:3.13-pythonnginx
+      - python:3.9*
+      - pytorch/pytorch:latest
+      - quay.io/cdis/gen3-workflow:integration_tests_dicom_image
+      - public.ecr.aws/docker/library/alpine:latest
+      - quay.io/ncigdc/samtools:1.9
+      - quay.io/ncigdc/star2:2.7.5c
+      - quay.io/ncigdc/bio-alpine
+      - quay.io/ncigdc/picard:2.26.10
+      - quay.io/ncigdc/gdc-vendorfail:1.1.0
+      - quay.io/ncigdc/trimmomatic:0.38
+      - quay.io/ncigdc/fastqc:0.11.7-e7d5a43
+      - quay.io/cdis/cadc-plp:*
+      - docker.io/sairamkova/tes-flow:*
+      - quay.io/cdis/containers:*
+      - docker.io/wangfan860/tes-gdc-maf:*
 funnel:
   replicaCount: 2
   postgres:
@@ -228,7 +222,7 @@ hatchery:
   jupyterNamespace: jupyter-pods-brhstaging
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/hatchery
-    tag: '2026.10'
+    tag: '2026.12'
   vpcId: brhprod
   hatchery:
     json: |-
@@ -257,7 +251,7 @@ hatchery:
         "sidecar": {
           "cpu-limit": "1.0",
           "memory-limit": "256Mi",
-          "image": "quay.io/cdis/ecs-ws-sidecar:2026.10",
+          "image": "quay.io/cdis/ecs-ws-sidecar:2026.12",
           "env": {
             "NAMESPACE": "brhstaging-helm",
             "HOSTNAME": "brhstaging.data-commons.org",
@@ -526,14 +520,14 @@ indexd:
     serviceCreds: brhstaging-indexd-service-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/indexd
-    tag: '2026.10'
+    tag: '2026.12'
 manifestservice:
   enabled: true
   externalSecrets:
     manifestserviceG3auto: brhstaging-manifestservice-g3auto
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/manifestservice
-    tag: '2026.10'
+    tag: '2026.12'
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::885078588865:role/brhprod--brhstaging-helm--manifest-service-sa
@@ -663,7 +657,7 @@ metadata:
     metadataG3auto: brhstaging-metadata-g3auto
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/metadata-service
-    tag: '2026.10'
+    tag: '2026.12'
   useAggMds: true
 mutatingWebhook:
   enabled: false
@@ -671,14 +665,14 @@ peregrine:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/peregrine
-    tag: '2026.10'
+    tag: '2026.12'
 portal:
   enabled: false
 requestor:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/requestor
-    tag: '2026.10'
+    tag: '2026.12'
 revproxy:
   replicaCount: 4
   autoscaling:
@@ -689,7 +683,7 @@ revproxy:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/nginx
-    tag: '1.31.9'
+    tag: '2026.12'
   ingress:
     aws:
       group: brhprod
@@ -698,7 +692,7 @@ sheepdog:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sheepdog
-    tag: '2026.10'
+    tag: '2026.12'
 wts:
   enabled: true
   externalSecrets:
@@ -707,26 +701,22 @@ wts:
     wtsOidcClient: brhstaging-wts-client-secret
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/workspace-token-service
-    tag: '2026.10'
-
+    tag: '2026.12'
 workspace-proxy:
   enabled: true
   deploymentNamespace: brhstaging-helm
   workspaceNamespace: jupyter-pods-brhstaging
   kubernetesApiServerCIDRs:
-    - "10.100.0.1/32"       # kubernetes ClusterIP (pre-DNAT)
-    - "172.27.100.0/23"     # EKS private subnet (DHCP)
-    - "172.27.102.0/23"     # EKS private subnet (DHCP)
-    - "172.27.104.0/23"     # EKS private subnet (DHCP)
-
+    - 10.100.0.1/32
+    - 172.27.100.0/23
+    - 172.27.102.0/23
+    - 172.27.104.0/23
   replicaCount: 1
-
   image:
     repository: quay.io/cdis/multihead-workspace-proxy
     tag: fix_restore-ambassador-annotation-upstream
     pullPolicy: Always
-
-  listenAddr: ":8080"
+  listenAddr: :8080
   jegKernelSpecPolicy: |
     {
       "allowedSpecs": [
@@ -737,91 +727,57 @@ workspace-proxy:
         "python_tf_gpu_kubernetes": "Python + TensorFlow + GPU"
       }
     }
-
   resources:
     requests:
-      cpu: "50m"
-      memory: "64Mi"
+      cpu: 50m
+      memory: 64Mi
     limits:
-      cpu: "500m"
-      memory: "256Mi"
-
+      cpu: 500m
+      memory: 256Mi
   networkPolicy:
     enabled: true
-
 jeg:
   enabled: true
   workspaceNamespace: jupyter-pods-brhstaging
-
   replicaCount: 1
-
   image:
     repository: quay.io/cdis/gen3-vectis
-    tag: "qa-jegv2"
+    tag: qa-jegv2
     pullPolicy: Always
-
   env:
-    # CRITICAL: must match hatchery user-namespace and workspace-proxy WORKSPACE_NAMESPACE.
     EG_NAMESPACE: jupyter-pods-brhstaging
-    EG_KERNEL_LAUNCH_TIMEOUT: "120"
-    EG_MAX_KERNELS_PER_USER: "2"
-    EG_CULL_IDLE_TIMEOUT: "14400"
-    EG_CULL_CONNECTED: "True"
-    EG_AUTH_TOKEN: ""
+    EG_KERNEL_LAUNCH_TIMEOUT: '120'
+    EG_MAX_KERNELS_PER_USER: '2'
+    EG_CULL_IDLE_TIMEOUT: '14400'
+    EG_CULL_CONNECTED: 'True'
+    EG_AUTH_TOKEN: ''
     EG_DEFAULT_KERNEL_NAME: python3
-    EG_LIST_KERNELS: "True"
+    EG_LIST_KERNELS: 'True'
     EG_KERNEL_IMAGE_PULL_POLICY: IfNotPresent
-    EG_SHARED_NAMESPACE: "True"
-    EG_MIRROR_WORKING_DIRS: "False"
-    EG_KERNEL_SPEC_POLICY: |
-      {
-        "default_kernel_name": "python3",
-        "kernel_specs": {
-          "python3": {
-            "display_name": "Python (Micro — Local)",
-            "language": "python"
-          },
-          "python_kubernetes": {
-            "display_name": "Python on Kubernetes (4Gi, 2 cpu)",
-            "language": "python",
-            "image_name": "elyra/kernel-py:latest",
-            "resources": {
-              "cpu": "2",
-              "memory": "4Gi",
-              "gpu_type": "none"
-            }
-          },
-          "python_tensorflow_kubernetes": {
-            "display_name": "Python on Kubernetes with TensorFlow (4Gi, 1 cpu)",
-            "language": "python",
-            "image_name": "elyra/kernel-py-tensorflow:latest",
-            "resources": {
-              "cpu": "1",
-              "memory": "4Gi",
-              "gpu_type": "none"
-            }
-          },
-          "python_tensorflow_gpu_kubernetes": {
-            "display_name": "Python on Kubernetes with TensorFlow with GPUs (8Gi, 2 cpu, gpu)",
-            "language": "python",
-            "image_name": "elyra/kernel-py-tensorflow:latest",
-            "resources": {
-              "cpu": "2",
-              "memory": "8Gi",
-              "gpu_type": "NVIDIA"
-            }
-          },
-          "r_kubernetes": {
-            "display_name": "R on Kubernetes",
-            "language": "r",
-            "image_name": "elyra/kernel-r:latest"
-          }
-        }
-      }
+    EG_SHARED_NAMESPACE: 'True'
+    EG_MIRROR_WORKING_DIRS: 'False'
+    EG_KERNEL_SPEC_POLICY: "{\n  \"default_kernel_name\": \"python3\",\n  \"kernel_specs\"\
+      : {\n    \"python3\": {\n      \"display_name\": \"Python (Micro \u2014 Local)\"\
+      ,\n      \"language\": \"python\"\n    },\n    \"python_kubernetes\": {\n  \
+      \    \"display_name\": \"Python on Kubernetes (4Gi, 2 cpu)\",\n      \"language\"\
+      : \"python\",\n      \"image_name\": \"elyra/kernel-py:latest\",\n      \"resources\"\
+      : {\n        \"cpu\": \"2\",\n        \"memory\": \"4Gi\",\n        \"gpu_type\"\
+      : \"none\"\n      }\n    },\n    \"python_tensorflow_kubernetes\": {\n     \
+      \ \"display_name\": \"Python on Kubernetes with TensorFlow (4Gi, 1 cpu)\",\n\
+      \      \"language\": \"python\",\n      \"image_name\": \"elyra/kernel-py-tensorflow:latest\"\
+      ,\n      \"resources\": {\n        \"cpu\": \"1\",\n        \"memory\": \"4Gi\"\
+      ,\n        \"gpu_type\": \"none\"\n      }\n    },\n    \"python_tensorflow_gpu_kubernetes\"\
+      : {\n      \"display_name\": \"Python on Kubernetes with TensorFlow with GPUs\
+      \ (8Gi, 2 cpu, gpu)\",\n      \"language\": \"python\",\n      \"image_name\"\
+      : \"elyra/kernel-py-tensorflow:latest\",\n      \"resources\": {\n        \"\
+      cpu\": \"2\",\n        \"memory\": \"8Gi\",\n        \"gpu_type\": \"NVIDIA\"\
+      \n      }\n    },\n    \"r_kubernetes\": {\n      \"display_name\": \"R on Kubernetes\"\
+      ,\n      \"language\": \"r\",\n      \"image_name\": \"elyra/kernel-r:latest\"\
+      \n    }\n  }\n}\n"
   resources:
     requests:
-      cpu: "100m"
-      memory: "256Mi"
+      cpu: 100m
+      memory: 256Mi
     limits:
-      cpu: "500m"
-      memory: "512Mi"
+      cpu: 500m
+      memory: 512Mi
