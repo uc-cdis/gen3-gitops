@@ -72,7 +72,7 @@ fence:
     fenceJwtKeys: healprod-fence-jwt
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
-    tag: '2026.10'
+    tag: '16.1.0'
   FENCE_CONFIG_PUBLIC:
     S3_BUCKETS:
       healprod-default-205252583234-upload:
@@ -103,8 +103,21 @@ fence:
         cred: fence_bot
         requester_pays: true
         region: us-east-1
+    LOGIN_OPTIONS:
+      - name: 'InCommon Login'
+        idp: cilogon
+        upstream_idps: '*'
+      - name: 'ORCID Login'
+        idp: fence
+        fence_idp: orcid
+      - name: 'Login from Google'
+        idp: google
     HIDE_IDPS:
-      - https://shib2.swmed.edu/idp/shibboleth
+      - 'http://google.com/accounts/o8/id'                                 # Google
+      - 'http://login.microsoftonline.com/common/oauth2/v2.0/authorize'    # Microsoft
+      - 'http://orcid.org/oauth/authorize'                                 # ORCID
+      - 'http://github.com/login/oauth/authorize'                          # GitHub
+      - "https://shib2.swmed.edu/idp/shibboleth"
 fluentd:
   enabled: true
   image:
