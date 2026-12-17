@@ -224,7 +224,7 @@ hatchery:
   jupyterNamespace: jupyter-pods-brhstaging
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/hatchery
-    tag: '2026.10'
+    tag: 'feat_update-to-aws-sdk-go-v2'
   vpcId: brhprod
   hatchery:
     json: |-
