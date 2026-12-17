@@ -1,0 +1,54 @@
+{
+  "showSubmittedIdInTable": false,
+  "idEntryPlaceholderText": "Enter IDs, one per line.\nExample:\nC1175886204\nAP-6H6G\nAP-mock-609711\ntest-case-012\nPROM-A3F205",
+  "mapping": {
+    "source": {
+      "id": "prom",
+      "label": "PROMETHEUS",
+      "description": "PROject for Military Exposures and Toxin History Evaluation in US Service Members"
+    },
+    "external": [
+      {
+        "id": "PROMETHEUS",
+        "label": "MC2DP",
+        "dataPath": "crosswalk->subject->https://prometheus.data-commons.org/->case_id->value"
+      },
+      {
+        "id": "GDC",
+        "label": "GDC",
+        "dataPath": "crosswalk->subject->https://portal.gdc.cancer.gov->submitter_id->value",
+        "description": "A repository and computational platform for cancer researchers who need to understand cancer, its clinical progression, and response to therapy."
+      },
+      {
+        "id": "VPODC",
+        "label": "VPODC",
+        "dataPath": "crosswalk->subject->https://vpodc.data-commons.org->submitter_id->value"
+      },
+      {
+        "id": "TCIA",
+        "label": "TCIA",
+        "dataPath": "crosswalk->subject->https://www.cancerimagingarchive.net->subject_id->value"
+      },
+      {
+        "id": "VMOAT",
+        "label": "VMOAT",
+        "dataPath": "crosswalk->subject->https://externalgen3.prometheus.data-commons.org/VMOAT->subject_id->value"
+      },
+      {
+        "id": "Metabolomics",
+        "label": "Metabolomics",
+        "dataPath": "crosswalk->subject->https://externalgen3.prometheus.data-commons.org/Metabolomics->subject_id->value"
+      },
+      {
+        "id": "BLOODPAC",
+        "label": "BLOODPAC",
+        "dataPath": "crosswalk->subject->https://data.bloodpac.org->subject.subject_id->value"
+      },
+      {
+        "id": "dbGaP",
+        "label": "dbGaP",
+        "dataPath": "crosswalk->subject->https://www.ncbi.nlm.nih.gov->dbgap_subject_id->value"
+      }
+    ]
+  }
+}

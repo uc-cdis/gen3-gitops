@@ -1,0 +1,10 @@
+{
+  "pages": [
+    {
+      "path": "/DataConnections",
+      "title": "Data Connections",
+      "description": "Data Connections",
+      "htmlFile": "staticPages/dataConnections.html"
+    }
+  ]
+}
