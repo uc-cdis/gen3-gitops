@@ -25,9 +25,11 @@ fence:
   enabled: true
   image:
     repository: quay.io/cdis/fence
-    # Hop 1 of 2: 2026.02 is the last fence on SQLAlchemy 1.4; its init migration can still run
-    # bin/old_migration_script.py on the pre-alembic (2019) schema. Hop 2: bump to 2026.12.
-    tag: "2026.02"
+    # Hop 1 of 2: the 2019 schema is pre-alembic, so the first alembic revision runs
+    # bin/old_migration_script.py, which only works with models that predate migration
+    # 9b3a5a7145d7 (client_metadata, 2024.01) and SQLAlchemy 1.4. 2023.12 is the newest such release.
+    # Hop 2: bump to 2026.12 to run the remaining alembic migrations.
+    tag: "2023.12"
   # usersync=true suppresses the chart's install-time `useryaml` Job (fence-create sync with the
   # chart's sample user.yaml); the impossible schedule means the usersync CronJob never fires.
   usersync:
