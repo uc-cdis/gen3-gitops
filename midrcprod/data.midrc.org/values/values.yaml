@@ -529,7 +529,7 @@ fence:
     fenceJwtKeys: midrcprod-fence-jwt
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
-    tag: '2026.12'
+    tag: '16.1.0'
   metricsEnabled: true
   serviceAccount:
     annotations:
@@ -542,6 +542,7 @@ fence:
       - name: Federated Login
         idp: cilogon
         email_field: email
+        upstream_idps: '*'
       - name: ORCID Login
         idp: fence
         fence_idp: orcid
