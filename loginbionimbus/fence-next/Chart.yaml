@@ -1,0 +1,6 @@
+apiVersion: v2
+name: fence-next
+description: login.bionimbus.org fence upgrade test (latest fence, replaces fenceshib) - argo application
+type: application
+version: 0.1.0
+appVersion: "1.0"

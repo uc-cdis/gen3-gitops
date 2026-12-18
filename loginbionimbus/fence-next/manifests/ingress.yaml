@@ -1,0 +1,29 @@
+# Fence at "/" like prod. Same hostname but its own ALB group (fence-next): prod DNS still points at
+# the prod ALB, so this is only reachable via the new ALB's address until DNS is cut over.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: fence-next
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/group.name: fence-next
+    alb.ingress.kubernetes.io/tags: Environment=loginbionimbus,Purpose=fence-next
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:446046036926:certificate/1e4b0090-a957-4907-8c50-695303addc74
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS":443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-2-Res-FIPS-2023-04
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /_status
+spec:
+  ingressClassName: alb
+  rules:
+    - host: login.bionimbus.org
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: fence-service
+                port:
+                  number: 80

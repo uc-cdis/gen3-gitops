@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gen3-fence-next
+  namespace: argocd
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - path: helm/gen3
+      repoURL: https://github.com/uc-cdis/gen3-helm
+      targetRevision: master
+      helm:
+        releaseName: gen3-fence-next
+        valueFiles:
+          - $values/loginbionimbus/fence-next/values/values.yaml
+    # Plain manifests: root-path Ingress to fence and the indexd-service-creds ExternalSecret
+    - path: loginbionimbus/fence-next/manifests
+      repoURL: https://github.com/uc-cdis/gen3-gitops.git
+      targetRevision: feat/loginbionimbus-fence-next
+    - repoURL: https://github.com/uc-cdis/gen3-gitops.git
+      targetRevision: feat/loginbionimbus-fence-next
+      ref: values
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: fence-next
+  syncPolicy:
+    managedNamespaceMetadata:
+      labels:
+        role: gen3
+    syncOptions:
+    - CreateNamespace=true
+    # No automated sync while testing: sync by hand so migrations only run when intended.
