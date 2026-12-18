@@ -15,12 +15,11 @@ spec:
         releaseName: gen3-fence-next
         valueFiles:
           - $values/loginbionimbus/fence-next/values/values.yaml
-    # Plain manifests: root-path Ingress to fence and the indexd-service-creds ExternalSecret
-    - path: loginbionimbus/fence-next/manifests
-      repoURL: https://github.com/uc-cdis/gen3-gitops
-      targetRevision: feat/loginbionimbus-fence-next
+    # One gen3-gitops source for both the values ref and the plain manifests (root-path Ingress,
+    # indexd-service-creds ExternalSecret): two sources on the same repo race on git fetch in Argo 2.8.
     - repoURL: https://github.com/uc-cdis/gen3-gitops
       targetRevision: feat/loginbionimbus-fence-next
+      path: loginbionimbus/fence-next/manifests
       ref: values
   destination:
     server: "https://kubernetes.default.svc"
