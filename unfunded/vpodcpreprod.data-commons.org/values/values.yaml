@@ -153,7 +153,7 @@ hatchery:
       cpu: 5
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/hatchery
-    tag: 'feat_capital_letters_dont_break_labels'
+    tag: 'master'
   hatchery:
     reaper:
       enabled: false
