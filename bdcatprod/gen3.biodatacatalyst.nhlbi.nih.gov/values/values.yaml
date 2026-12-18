@@ -979,7 +979,7 @@ indexd:
   enabled: true
   externalSecrets:
     serviceCreds: bdcatprod-indexd-service-creds
-    dbcreds: bdcatprod-helm-indexd-creds-261116-175713
+    dbcreds: bdcatprod-helm-indexd-creds-261218-162244
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/indexd
     tag: '2026.10'
@@ -1008,7 +1008,7 @@ metadata:
   esEndpoint: http://elasticsearch:9200
   externalSecrets:
     metadataG3auto: bdcatprod-metadata-g3auto
-    dbcreds: bdcatprod-helm-metadata-creds-261116-175704
+    dbcreds: bdcatprod-helm-metadata-creds-261218-170520
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/metadata-service
     tag: '2026.10'
@@ -1103,7 +1103,7 @@ sheepdog:
   replicaCount: 4
   enabled: true
   externalSecrets:
-    dbcreds: bdcatprod-helm-sheepdog-creds-261116-173624
+    dbcreds: bdcatprod-helm-sheepdog-creds-261218-165400
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sheepdog
     tag: '2026.10'
