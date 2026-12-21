@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gen3-fence-next
+  namespace: argocd
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - path: helm/gen3
+      repoURL: https://github.com/uc-cdis/gen3-helm
+      targetRevision: master
+      helm:
+        releaseName: gen3-fence-next
+        valueFiles:
+          - $values/loginbionimbus/fence-next/values/values.yaml
+    # One gen3-gitops source for both the values ref and the plain manifests (root-path Ingress,
+    # indexd-service-creds ExternalSecret): two sources on the same repo race on git fetch in Argo 2.8.
+    - repoURL: https://github.com/uc-cdis/gen3-gitops
+      targetRevision: feat/loginbionimbus-fence-next
+      path: loginbionimbus/fence-next/manifests
+      ref: values
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: fence-next
+  syncPolicy:
+    managedNamespaceMetadata:
+      labels:
+        role: gen3
+    syncOptions:
+    - CreateNamespace=true
+    # No automated sync while testing: sync by hand so migrations only run when intended.
