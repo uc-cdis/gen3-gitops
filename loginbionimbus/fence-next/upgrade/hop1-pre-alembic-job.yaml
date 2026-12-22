@@ -1,0 +1,77 @@
+# Hop 1 of the login.bionimbus.org fence DB upgrade (2019 pre-alembic schema -> fence 2026.12).
+# Applied by hand, NOT part of the Argo app:
+#   kubectl -n fence-next scale deploy fence-deployment presigned-url-fence-deployment --replicas=0
+#   kubectl -n fence-next apply -f loginbionimbus/fence-next/upgrade/hop1-pre-alembic-job.yaml
+#   kubectl -n fence-next logs -f job/fence-hop1-pre-alembic
+# then sync gen3-fence-next (fence 2026.12), whose init container runs the remaining alembic migrations.
+#
+# Why: current fence cannot migrate a pre-alembic DB. The first alembic revision (e4c7b0ab68d3) runs
+# bin/old_migration_script.py, which only works with fence <= 2023.12 (SQLAlchemy 1.4, models without
+# client_metadata). Pre-alembic fence also created missing tables with create_all at startup; a 2019 DB never
+# got the 2019-2022 tables (user_audit_logs, cert_audit_logs, upstream_refresh_token, iss_sub_pair_to_user,
+# ga4gh_visa_v1, ga4gh_passport_cache, assume_role_cache, gcp_assume_role_cache), so create_all them here.
+# A failed old_migration_script run is NOT atomic: restore the DB before retrying.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fence-hop1-pre-alembic
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: gen3job
+    spec:
+      restartPolicy: Never
+      serviceAccountName: fence-sa
+      containers:
+        - name: fence
+          image: quay.io/cdis/fence:2023.12
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -euo pipefail
+              python /var/www/fence/yaml_merge.py /var/www/fence/fence-config-public.yaml /var/www/fence/fence-config-secret.yaml /var/www/fence/fence-config.yaml
+              cd /fence
+              echo "== fence-create migrate (old_migration_script + alembic to 2023.12 head)"
+              fence-create migrate
+              echo "== create_all for tables missing from the pre-alembic schema"
+              python - <<'EOF'
+              import os
+              from sqlalchemy import create_engine, inspect
+              import fence.models  # noqa: F401  registers all fence/userdatamodel models
+              from userdatamodel import Base
+              engine = create_engine(os.environ["DB"])
+              existing = set(inspect(engine).get_table_names())
+              missing = [t for name, t in Base.metadata.tables.items() if name not in existing]
+              print("creating:", sorted(t.name for t in missing))
+              Base.metadata.create_all(engine, tables=missing)
+              with engine.connect() as c:
+                  print("alembic_version:", c.execute("select version_num from alembic_version").scalar())
+              EOF
+          env:
+            - name: PGHOST
+              valueFrom: {secretKeyRef: {name: fence-dbcreds, key: host}}
+            - name: PGUSER
+              valueFrom: {secretKeyRef: {name: fence-dbcreds, key: username}}
+            - name: PGPASSWORD
+              valueFrom: {secretKeyRef: {name: fence-dbcreds, key: password}}
+            - name: PGDB
+              valueFrom: {secretKeyRef: {name: fence-dbcreds, key: database}}
+            - name: DB
+              value: postgresql://$(PGUSER):$(PGPASSWORD)@$(PGHOST):5432/$(PGDB)
+            - name: PYTHONPATH
+              value: /var/www/fence
+          volumeMounts:
+            - {name: config-volume, mountPath: /var/www/fence/fence-config-secret.yaml, subPath: fence-config.yaml}
+            - {name: config-volume-public, mountPath: /var/www/fence/fence-config-public.yaml, subPath: fence-config-public.yaml}
+            - {name: yaml-merge, mountPath: /var/www/fence/yaml_merge.py, subPath: yaml_merge.py}
+            - {name: google-app-creds, mountPath: /var/www/fence/fence_google_app_creds_secret.json, subPath: fence_google_app_creds_secret.json}
+            - {name: google-storage-creds, mountPath: /var/www/fence/fence_google_storage_creds_secret.json, subPath: fence_google_storage_creds_secret.json}
+      volumes:
+        - {name: config-volume, secret: {secretName: fence-config}}
+        - {name: config-volume-public, configMap: {name: manifest-fence, optional: true}}
+        - {name: yaml-merge, configMap: {name: fence-yaml-merge}}
+        - {name: google-app-creds, secret: {secretName: fence-google-app-creds-secret}}
+        - {name: google-storage-creds, secret: {secretName: fence-google-storage-creds-secret}}
