@@ -18,7 +18,7 @@ spec:
     # One gen3-gitops source for both the values ref and the plain manifests (root-path Ingress,
     # indexd-service-creds ExternalSecret): two sources on the same repo race on git fetch in Argo 2.8.
     - repoURL: https://github.com/uc-cdis/gen3-gitops
-      targetRevision: feat/loginbionimbus-fence-next
+      targetRevision: master
       path: loginbionimbus/fence-next/manifests
       ref: values
   destination:
