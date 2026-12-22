@@ -1,0 +1,60 @@
+# login.bionimbus.org fence upgrade test (namespace fence-next).
+# Secrets live in AWS Secrets Manager (genomel 446046036926), never in git:
+#   loginbionimbus-fence-next-config               fence-config.yaml copied from prod, DB -> fence_upgrade_test, ARBORIST -> null
+#   loginbionimbus-fence-next-jwt                  JWT private key (same key as prod)
+#   loginbionimbus-fence-next-creds                host/username/password/database/dbcreated
+#   loginbionimbus-fence-next-indexd-service-creds {"fence": <INDEXD_PASSWORD>}
+global:
+  environment: loginbionimbus
+  hostname: login.bionimbus.org   # same as prod; separate ALB, DNS cutover later
+  dev: false
+  aws:
+    enabled: true
+    region: us-east-1
+    secretStoreServiceAccount:
+      enabled: true
+      name: secret-store-sa
+      roleArn: arn:aws:iam::446046036926:role/loginbionimbus--loginbionimbus-helm--external-secrets-sa
+  externalSecrets:
+    deploy: true
+  postgres:
+    dbCreate: false
+  frontendRoot: ""
+
+fence:
+  enabled: true
+  image:
+    repository: quay.io/cdis/fence
+    # The prod DB is a pre-alembic (2019) schema. Upgrading it takes 2 hops (done on fence_upgrade_test 2026-12-18):
+    #   hop 1: tag 2023.12 - first alembic revision runs bin/old_migration_script.py, which only works with
+    #          models older than migration 9b3a5a7145d7 (client_metadata) and SQLAlchemy 1.4.
+    #   hop 2: tag 2026.12 - runs the remaining alembic migrations.
+    # A failed old_migration_script run is NOT atomic (it commits outside alembic's transaction): restore and retry.
+    tag: "2026.12"
+  # usersync=true suppresses the chart's install-time `useryaml` Job (fence-create sync with the
+  # chart's sample user.yaml); the impossible schedule means the usersync CronJob never fires.
+  usersync:
+    usersync: true
+    schedule: "0 0 31 2 *"
+  externalSecrets:
+    createK8sGoogleAppSecrets: true
+    fenceConfig: loginbionimbus-fence-next-config
+    fenceJwtKeys: loginbionimbus-fence-next-jwt
+    dbcreds: loginbionimbus-fence-next-creds
+
+# Prod serves fence at "/" (issuer https://login.bionimbus.org, /oauth2/authorize) and 44 OAuth
+# clients depend on that, so revproxy (which serves fence under /user) is off; see manifests/ingress.yaml.
+revproxy: {enabled: false}
+
+ambassador: {enabled: false}
+arborist: {enabled: false}
+audit: {enabled: false}
+etl: {enabled: false}
+hatchery: {enabled: false}
+indexd: {enabled: false}
+manifestservice: {enabled: false}
+metadata: {enabled: false}
+peregrine: {enabled: false}
+portal: {enabled: false}
+sheepdog: {enabled: false}
+wts: {enabled: false}
