@@ -1,0 +1,18 @@
+# fence pods require secret indexd-service-creds (key "fence") even with indexd disabled.
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: indexd-service-creds
+spec:
+  refreshInterval: 5m
+  secretStoreRef:
+    name: gen3-secret-store
+    kind: SecretStore
+  target:
+    name: indexd-service-creds
+    creationPolicy: Owner
+  data:
+    - secretKey: fence
+      remoteRef:
+        key: loginbionimbus-fence-next-indexd-service-creds
+        property: fence
