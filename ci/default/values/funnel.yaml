@@ -1,7 +1,7 @@
 funnel:
   image:
     repository: quay.io/cdis/funnel
-    tag: calypr-v0.12.3
+    tag: calypr--v0.12.3-with-1501
   postgres:
     dbCreate: true
   externalSecrets:
