@@ -721,7 +721,7 @@ fence:
         cred: fence_bot
         region: us-east-1
       iodc-cimac-10013-phs003296:
-        crdc: fence_bot
+        cred: fence_bot
         region: us-east-1
       iodc-cimac-18-279-phs003572:
         cred: fence_bot
